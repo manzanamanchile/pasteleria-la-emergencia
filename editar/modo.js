@@ -27,12 +27,10 @@ const archivo=(()=>{let p=location.pathname.replace(/^\//,"");if(!p.startsWith(C
 // ===== Ingreso =====
 let dl;
 function ingreso(){
- if(!dl){dl=document.createElement("dialog");dl.className="le-ui le-dlg";dl.innerHTML=`<div class="le-dh"><h2>Modo edición</h2><button class="le-b sm" data-x>Cerrar</button></div>
- <form class="le-db" method="dialog" novalidate><p class="le-hint" style="margin-top:12px">Solo para el dueño de la pastelería.</p>
+ if(!dl){dl=document.createElement("dialog");dl.className="le-ui le-dlg";dl.innerHTML=`<form class="le-db" method="dialog" novalidate style="position:relative;padding-top:18px"><button type="button" data-x aria-label="Cerrar" style="position:absolute;top:6px;right:8px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#6e5d5f;padding:6px">×</button>
  <label class="le-l" for="le-mail">Correo</label><input class="le-in" type="email" id="le-mail" autocomplete="username" inputmode="email" autocapitalize="off">
  <label class="le-l" for="le-pass">Contraseña</label><input class="le-in" type="password" id="le-pass" autocomplete="current-password">
- <div id="le-lmsg"></div><button class="le-b f w" id="le-entrar" style="margin-top:16px" value="x">Entrar</button>
- <p class="le-hint">¿Olvidaste la contraseña? Entra a <a href="/editar/" style="color:#b5646a">pastelerialaemergencia.cl/editar/</a> para crear una nueva.</p></form>`;
+ <div id="le-lmsg"></div><button class="le-b f w" id="le-entrar" style="margin-top:16px" value="x">Entrar</button></form>`;
   document.body.append(dl);
   dl.querySelector("[data-x]").onclick=()=>dl.close();
   dl.querySelector("form").addEventListener("submit",async e=>{e.preventDefault();
