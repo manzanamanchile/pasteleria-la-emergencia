@@ -1,0 +1,14 @@
+{
+ "v": 1,
+ "nota": "Acceso al modo edición. La llave va cifrada con la contraseña del dueño.",
+ "cuentas": [
+  {
+   "id": "54adc6a5489d86a2b563371833a6415d97f6b2fbf1e3e1ab5c53e1db9ec40d15",
+   "pista": "pa•••@g•••",
+   "iter": 600000,
+   "salt": "o5PwqBLK1Za+Sma7qlvnng==",
+   "iv": "uE/5f0EXiiymcoKe",
+   "ct": "1OBWDsRA5TqQQgBNssE8OIuxV1e07Oo45BsbDpTM/f3uXhkD2TdiypYitHDKLoUxQKdtZpY3rlwVb7LswNyVeOk3pavAbxNggevGr1JDjfuVWW1PCcQd/xB1Bl9u84aRPUsAq4Rjn9ckln1Few=="
+  }
+ ]
+}
