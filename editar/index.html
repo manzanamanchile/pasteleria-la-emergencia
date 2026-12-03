@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Editar La Emergencia</title>
+<title>Acceso La Emergencia</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f8ecea">
 <link rel="manifest" href="manifest.json">
@@ -12,488 +12,168 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fffdfb;--ink:#3d2f31;--soft:#6e5d5f;--rose:#b5646a;--blush:#f8ecea;--stripe:#ecc9c7;--line:#eddcd7;--gold:#b78a6b;--ok:#1f8f4e;--bad:#b3261e;color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif;padding-bottom:110px}
-h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;margin:0;line-height:1.1}
-img{display:block;max-width:100%}
-button,input,select,textarea{font:inherit;color:inherit}
-.awning{height:14px;background:repeating-linear-gradient(90deg,var(--stripe) 0 22px,var(--bg) 22px 44px)}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.top{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
-.top h1{font-size:24px;font-style:italic;flex:1}
-.top h1 small{display:block;font:700 10px Nunito;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-style:normal}
-.lnk{background:none;border:0;padding:8px 4px;font-weight:700;font-size:14px;color:var(--rose);text-decoration:none;cursor:pointer}
-.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin:6px 0 18px}
-.tabs button{border:0;background:#fff;padding:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ink);background:#fff;padding:12px 18px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;min-height:46px}
-.btn.f{background:var(--ink);color:#fff}
-.btn.rose{background:var(--rose);border-color:var(--rose);color:#fff}
-.btn.del{color:var(--bad);border-color:#e2b8b4}
-.btn.sm{padding:6px 12px;min-height:38px;font-size:13px}
-.btn.w{width:100%}
-.btn:disabled{opacity:.45;cursor:default}
-.card{background:#fff;border:1px solid var(--line);padding:16px;margin-bottom:14px}
-label.f{display:block;font-weight:800;font-size:13px;margin:14px 0 6px}
-.hint{font-size:13px;color:var(--soft);margin:4px 0 0}
-input[type=text],input[type=number],input[type=password],input[type=url],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);padding:11px 12px;border-radius:0;font-size:16px}
-textarea{min-height:90px;resize:vertical}
-input:focus,select:focus,textarea:focus,.ed:focus{outline:2px solid var(--rose);outline-offset:1px}
-.cat{margin:22px 0 8px;font-size:22px}
-.prow{display:flex;gap:12px;align-items:center;width:100%;background:#fff;border:1px solid var(--line);padding:8px;margin-bottom:8px;text-align:left;cursor:pointer}
-.thumb{width:64px;height:64px;flex:0 0 64px;background:var(--blush);display:grid;place-items:center;font:italic 12px "Bodoni Moda",serif;color:#c9a19c;overflow:hidden;text-align:center}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.prow b{display:block}.prow small{color:var(--soft)}
-.star{color:var(--rose);font-size:13px;font-weight:800}
-.fotobox{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.fotobox .thumb{width:120px;height:120px;flex-basis:120px}
-.sizes .sz{display:grid;grid-template-columns:1fr 110px 44px;gap:6px;margin-bottom:6px;align-items:center}
-.sizes .sz .min{grid-column:1/3}
-.sizes .x{border:1px solid var(--line);background:#fff;height:46px;font-size:20px;cursor:pointer;color:var(--bad)}
-.chk{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:700}
-.chk input{width:22px;height:22px;accent-color:var(--rose)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.row .btn{flex:1}
-.blk{margin-bottom:14px}
-.blk .kind{font:800 11px Nunito;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between;gap:8px}
-.blk .kind em{font-style:normal;color:var(--rose);letter-spacing:.05em;text-transform:none}
-.ed{border:1px solid var(--line);background:#fff;padding:10px 12px;margin-top:6px;min-height:46px;white-space:pre-wrap;word-break:break-word}
-.ed.h{font:500 22px/1.2 "Bodoni Moda",serif}
-.ed *{max-width:100%}
-.blk .href{margin-top:6px;font-size:14px}
-.blk.chg .ed,.blk.chg .imgslot{border-color:var(--rose);background:#fff8f7}
-.imgslot{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:#fff;padding:8px;margin-top:6px}
-.imgslot .thumb{width:96px;height:96px;flex-basis:96px}
-.sec{font:italic 500 20px "Bodoni Moda",serif;margin:26px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #3d2f3114;z-index:20}
-.bar .wrap{display:flex;gap:8px;align-items:center;padding:0}
-.bar .st{flex:1;font-size:13px;color:var(--soft);line-height:1.3}
-.bar .st b{display:block;color:var(--ink);font-size:14px}
-dialog{border:0;padding:0;width:min(720px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 auto;background:var(--bg)}
-dialog::backdrop{background:#3d2f3166}
-.dh{position:sticky;top:0;background:var(--bg);display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);z-index:2}
-.dh h2{flex:1;font-size:22px}
-.db{padding:4px 16px 120px}
-.pv{height:calc(100dvh - 64px);width:100%;border:0;display:block;background:#fff}
-.login{max-width:460px;margin:30px auto}
-.login ol{padding-left:22px}.login li{margin-bottom:10px}
-.msg{padding:12px 14px;margin:12px 0;font-size:14px}
-.msg.bad{background:#fbe9e7;color:var(--bad)}
-.msg.ok{background:#e6f4ec;color:var(--ok)}
-.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-120%);transition:transform .25s;background:var(--ink);color:#fff;padding:10px 16px;font-weight:700;font-size:14px;z-index:50;max-width:92vw}
-.toast.show{transform:translate(-50%,0)}
-.catrow{display:flex;gap:6px;margin-bottom:8px}
-.catrow input{flex:1}
-.catrow button{width:44px;border:1px solid var(--line);background:#fff;cursor:pointer}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px}
-@keyframes s{to{transform:rotate(1turn)}}
+:root{color-scheme:light}
+body{margin:0;background:#fffdfb;color:#3d2f31;font:16px/1.55 "Nunito",system-ui,sans-serif}
+.awning{height:14px;background:repeating-linear-gradient(90deg,#ecc9c7 0 22px,#fffdfb 22px 44px)}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 60px}
+h1{font:italic 500 30px/1.1 "Bodoni Moda",Georgia,serif;margin:22px 0 4px}
+h1 small{display:block;font:700 10px Nunito;letter-spacing:.3em;text-transform:uppercase;color:#b78a6b;font-style:normal;margin-top:6px}
+h2{font:500 24px/1.15 "Bodoni Moda",Georgia,serif;margin:0 0 6px}
+.card{background:#fff;border:1px solid #eddcd7;padding:18px 16px;margin-top:18px}
+ol{padding-left:22px;margin:10px 0}li{margin-bottom:8px}
+a{color:#b5646a}
+.lst{list-style:none;padding:0;margin:10px 0 0}.lst li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eddcd7;padding:8px 0;margin:0}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="awning"></div>
-<div class="wrap">
- <header class="top"><h1>La Emergencia<small>Editor de la página</small></h1><a class="lnk" id="ver" target="_blank" rel="noopener">Ver página ↗</a></header>
+<div class="wrap le-ui">
+ <h1>La Emergencia<small>Acceso al modo edición</small></h1>
+ <div id="v0" class="card"><span class="le-spin"></span> Cargando…</div>
 
- <!-- INGRESO -->
- <section id="vLogin" class="login" hidden>
+ <!-- Crear acceso -->
+ <section id="vCrear" hidden>
   <div class="card">
-   <h2 style="font-size:26px">Entrar al editor</h2>
-   <p>Para que este celular pueda guardar cambios en la página necesita una <b>llave</b> de tu cuenta de GitHub. Se hace una sola vez en cada celular.</p>
+   <h2 id="crT">Crear tu acceso</h2>
+   <p class="le-hint" id="crD">Esto se hace una sola vez. Después entras a la página con tu correo y contraseña usando la ruedita ⚙ del menú.</p>
+   <p style="margin:14px 0 0"><b>1. La llave de GitHub</b> (le da permiso a la página para guardar tus cambios):</p>
    <ol>
-    <li>Abre <a id="crearLlave" target="_blank" rel="noopener"><b>este enlace para crear la llave</b></a> (entra con tu cuenta de GitHub si te lo pide).</li>
+    <li>Abre <a id="crearLlave" target="_blank" rel="noopener"><b>este enlace</b></a> y entra con tu cuenta de GitHub si te lo pide.</li>
     <li>En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>pasteleria-la-emergencia</b>.</li>
-    <li>Baja hasta el final y aprieta <b>Generate token</b>. Copia el texto que empieza con <b>github_pat_</b>.</li>
-    <li>Pégalo aquí abajo y aprieta Entrar.</li>
+    <li>Baja y aprieta <b>Generate token</b>. Copia el texto que empieza con <b>github_pat_</b> y pégalo aquí:</li>
    </ol>
-   <label class="f" for="tok">Llave</label>
-   <input type="password" id="tok" autocomplete="off" placeholder="github_pat_…">
-   <div id="loginMsg"></div>
-   <button class="btn f w" id="entrar" style="margin-top:14px">Entrar</button>
-   <p class="hint">La llave queda guardada solo en este celular. No la compartas con nadie.</p>
+   <input class="le-in" type="password" id="cTok" autocomplete="off" placeholder="github_pat_…">
+   <p style="margin:18px 0 0"><b>2. Tu correo y contraseña</b> para entrar al modo edición:</p>
+   <label class="le-l" for="cMail">Correo</label><input class="le-in" type="email" id="cMail" autocomplete="username" autocapitalize="off">
+   <label class="le-l" for="cPass">Contraseña (mínimo 10 caracteres)</label><input class="le-in" type="password" id="cPass" autocomplete="new-password">
+   <label class="le-l" for="cPass2">Repite la contraseña</label><input class="le-in" type="password" id="cPass2" autocomplete="new-password">
+   <p class="le-hint">Usa una contraseña larga que no uses en otro lado, por ejemplo tres palabras con un número: <i>merengue-lucuma-chocolate-27</i>.</p>
+   <div id="cMsg"></div>
+   <button class="le-b f w" id="cOk" style="margin-top:16px">Crear acceso</button>
+   <p class="le-hint" id="crVolver" hidden><a href="#" id="volverLogin">Volver a entrar con mi contraseña</a></p>
   </div>
  </section>
 
- <!-- EDITOR -->
- <main id="vApp" hidden>
-  <div class="tabs" role="tablist"><button id="tProd" aria-pressed="true">Productos</button><button id="tPag" aria-pressed="false">Páginas</button></div>
-  <section id="pProd">
-   <div class="row" style="margin-top:0"><button class="btn rose" id="nuevo">+ Agregar producto</button><button class="btn" id="cats">Categorías</button></div>
-   <input type="text" id="buscar" placeholder="Buscar producto…" style="margin-top:12px">
-   <div id="lista"></div>
-  </section>
-  <section id="pPag" hidden>
-   <label class="f" for="pagSel" style="margin-top:0">Página</label>
-   <select id="pagSel"></select>
-   <p class="hint">Toca un texto para cambiarlo. Los cambios del menú y del pie de página se copian en todas las páginas.</p>
-   <div id="bloques"></div>
-  </section>
-  <p style="text-align:center;margin-top:40px"><button class="lnk" id="salir">Salir del editor en este celular</button></p>
- </main>
- <div id="carga" style="text-align:center;padding:60px 0;color:var(--soft)"><span class="spin"></span> Cargando…</div>
+ <!-- Entrar -->
+ <section id="vLogin" hidden>
+  <div class="card">
+   <h2>Entrar</h2>
+   <form id="fLogin" novalidate>
+    <label class="le-l" for="lMail">Correo</label><input class="le-in" type="email" id="lMail" autocomplete="username" autocapitalize="off">
+    <label class="le-l" for="lPass">Contraseña</label><input class="le-in" type="password" id="lPass" autocomplete="current-password">
+    <div id="lMsg"></div>
+    <button class="le-b f w" id="lOk" style="margin-top:16px">Entrar</button>
+   </form>
+   <p class="le-hint" style="margin-top:14px">¿Olvidaste la contraseña o venció la llave de GitHub? <a href="#" id="reCrear">Crear el acceso de nuevo</a> (necesitas tu cuenta de GitHub).</p>
+  </div>
+ </section>
+
+ <!-- Dentro -->
+ <section id="vDentro" hidden>
+  <div class="card">
+   <h2>¡Hola!</h2>
+   <p class="le-hint">Entraste como <b id="dMail"></b>.</p>
+   <a class="le-b r w" id="irEditar" style="margin-top:14px">✎ Ir a la página y editar</a>
+   <p class="le-hint">En la página verás una barra abajo. Toca cualquier texto o foto para cambiarlo, y aprieta Guardar.</p>
+  </div>
+  <div class="card">
+   <h2>Correos con acceso</h2>
+   <ul class="lst" id="dLista"></ul>
+   <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800">+ Agregar otro correo</summary>
+    <label class="le-l" for="aMail">Correo</label><input class="le-in" type="email" id="aMail" autocapitalize="off">
+    <label class="le-l" for="aPass">Contraseña para ese correo (mínimo 10)</label><input class="le-in" type="password" id="aPass" autocomplete="new-password">
+    <div id="aMsg"></div><button class="le-b w" id="aOk" style="margin-top:12px">Agregar</button>
+   </details>
+   <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800">Cambiar mi contraseña</summary>
+    <label class="le-l" for="pPass">Contraseña nueva (mínimo 10)</label><input class="le-in" type="password" id="pPass" autocomplete="new-password">
+    <label class="le-l" for="pPass2">Repítela</label><input class="le-in" type="password" id="pPass2" autocomplete="new-password">
+    <div id="pMsg"></div><button class="le-b w" id="pOk" style="margin-top:12px">Cambiar contraseña</button>
+   </details>
+  </div>
+  <p style="text-align:center;margin-top:24px"><button class="le-b sm" id="salir">Salir</button></p>
+ </section>
 </div>
-
-<div class="bar" id="bar" hidden><div class="wrap">
- <div class="st" id="st"></div>
- <button class="btn sm" id="vista">Vista previa</button>
- <button class="btn f" id="guardar">Guardar</button>
-</div></div>
-
-<dialog id="dProd"><div class="dh"><h2 id="dpT">Producto</h2><button class="btn f sm" id="dpOk">Listo</button></div><div class="db" id="dpB"></div></dialog>
-<dialog id="dCats"><div class="dh"><h2>Categorías</h2><button class="btn f sm" id="dcOk">Listo</button></div><div class="db"><p class="hint">Cambia el nombre, el orden, o agrega una nueva. Solo se puede borrar una categoría sin productos.</p><div id="dcB" style="margin-top:12px"></div><button class="btn w" id="dcNew">+ Nueva categoría</button></div></dialog>
-<dialog id="dPrev"><div class="dh"><h2>Vista previa</h2><select id="pvSel" style="width:auto;flex:0 1 160px"></select><button class="btn f sm" id="pvOk">Cerrar</button></div><iframe class="pv" id="pvF" title="Vista previa"></iframe></dialog>
-<input type="file" id="file" accept="image/*" hidden>
-<div class="toast" id="toast"></div>
-
+<script src="comun.js?v=1"></script>
 <script>
 (()=>{
-// ===== Configuración (si la web cambia de lugar, se cambia aquí) =====
-const REPO="manzanamanchile/pasteleria-la-emergencia";
-const RAMA="claude/project-thread-30xx8c";       // rama que publica GitHub Pages
-const CARPETA="propuestas/web/";                  // carpeta de la web dentro del repositorio
-const SITIO="https://pastelerialaemergencia.cl/propuestas/web/";
-const PAGINAS=[["index.html","Inicio"],["pedir.html","Pide aquí"],["nosotros.html","Quiénes somos"],["cafeterias.html","Cafeterías"],["contacto.html","Contacto"]];
-const PRODFILE="productos.js";
-const API="https://api.github.com/repos/"+REPO;
-const CREAR="https://github.com/settings/personal-access-tokens/new?name="+encodeURIComponent("Editor web La Emergencia")+"&description="+encodeURIComponent("Guardar cambios desde el editor de pastelerialaemergencia.cl")+"&expires_in=366&contents=write";
+const LE=window.LE,C=LE.C,$=id=>document.getElementById(id),esc=LE.esc;
+LE.estilos();
+$("crearLlave").href=C.CREAR;$("irEditar").href=C.SITIO;
+let ACC=null;
+const show=v=>["v0","vCrear","vLogin","vDentro"].forEach(x=>$(x).hidden=x!==v);
+const msg=(id,m)=>$(id).innerHTML=m?`<div class="le-msg">${esc(m)}</div>`:"";
+const ok=(id,m)=>$(id).innerHTML=`<div class="le-msg" style="background:#e6f4ec;color:#1f8f4e">${esc(m)}</div>`;
+const ocupado=(b,t)=>{b.disabled=!!t;if(t){b.dataset.t=b.textContent;b.innerHTML='<span class="le-spin"></span> '+t}else b.textContent=b.dataset.t||b.textContent};
+const mailOk=m=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.trim());
 
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const clp=n=>"$"+Math.round(+n||0).toLocaleString("es-CL");
-const slug=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"producto";
-let tt;const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),2600)};
-const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-
-$("ver").href=SITIO;$("crearLlave").href=CREAR;
-
-// ===== GitHub =====
-let TOKEN=ls.get("le-llave")||"";
-async function gh(path,opt={}){
- const r=await fetch(API+path,{...opt,headers:{Authorization:"Bearer "+TOKEN,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})},cache:"no-store"});
- if(r.status===401){const e=new Error("La llave no sirve o venció. Crea una nueva.");e.auth=1;throw e}
- if(r.status===403||r.status===404&&opt.method){throw new Error("La llave no tiene permiso para guardar. Al crearla elige el repositorio pasteleria-la-emergencia y en Contents \"Read and write\".")}
- if(!r.ok){let t="";try{t=(await r.json()).message}catch(e){}const e=new Error("GitHub respondió "+r.status+(t?": "+t:""));e.status=r.status;throw e}
- return r.json();
+async function inicio(){
+ try{ACC=await LE.leerAcceso()}catch(e){$("v0").innerHTML=`<div class="le-msg">${esc(e.message)}</div>`;return}
+ if(!ACC||!ACC.cuentas||!ACC.cuentas.length){crear(false);return}
+ if(LE.token()){dentro();return}
+ show("vLogin");
 }
-const dec=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,"")),c=>c.charCodeAt(0)));
-async function leer(file){const j=await gh("/contents/"+CARPETA+file+"?ref="+encodeURIComponent(RAMA));return {text:dec(j.content),sha:j.sha}}
-
-// ===== Estado =====
-let CATS=[],PRODS=[],prodHead="",prodSha="",prodDirty=false;
-const pages={};   // file -> {doc, sha, dirty, label}
-const nuevasFotos={}; // "fotos/x.jpg" -> {b64, url(dataURL)}
-const fotoURL=f=>!f?"":nuevasFotos[f]?nuevasFotos[f].url:/^(https?:|data:)/.test(f)?f:SITIO+f;
-
-function parseProductos(text){
- const w={};new Function("window",text)(w);
- const i=text.indexOf("window.CATEGORIAS");prodHead=i>0?text.slice(0,i):"";
- CATS=[...(w.CATEGORIAS||[])];PRODS=JSON.parse(JSON.stringify(w.PRODUCTOS||[]));
+function crear(re){
+ $("crT").textContent=re?"Crear el acceso de nuevo":"Crear tu acceso";
+ $("crD").textContent=re?"Se borran los correos y contraseñas anteriores y queda solo el que pongas aquí. Después puedes agregar otros.":"Esto se hace una sola vez. Después entras a la página con tu correo y contraseña usando la ruedita ⚙ del menú.";
+ $("crVolver").hidden=!re;show("vCrear");
 }
-function productosJS(){
- const clean=p=>{const o={id:p.id,cat:p.cat,nombre:p.nombre,desc:p.desc||"",foto:p.foto||""};if(p.destacado)o.destacado=true;o.tamanos=p.tamanos.map(t=>t[2]?[t[0],+t[1],+t[2]]:[t[0],+t[1]]);if(p.nota)o.nota=p.nota;return o};
- return prodHead+"window.CATEGORIAS = "+JSON.stringify(CATS)+";\nwindow.PRODUCTOS = [\n "+PRODS.map(p=>JSON.stringify(clean(p))).join(",\n ")+"\n];\n";
-}
+$("reCrear").onclick=e=>{e.preventDefault();crear(true)};
+$("volverLogin").onclick=e=>{e.preventDefault();show("vLogin")};
 
-// ===== Carga =====
-async function cargar(){
- $("carga").hidden=false;$("vApp").hidden=true;$("vLogin").hidden=true;
+$("cOk").onclick=async()=>{
+ const tok=$("cTok").value.trim(),mail=$("cMail").value.trim(),p=$("cPass").value,p2=$("cPass2").value,b=$("cOk");msg("cMsg","");
+ if(!/^(github_pat_|ghp_)/.test(tok))return msg("cMsg","Pega la llave de GitHub (empieza con github_pat_).");
+ if(!mailOk(mail))return msg("cMsg","Escribe un correo válido.");
+ if(p.length<C.MINCLAVE)return msg("cMsg","La contraseña debe tener al menos "+C.MINCLAVE+" caracteres.");
+ if(p!==p2)return msg("cMsg","Las contraseñas no coinciden.");
+ ocupado(b,"Creando…");
  try{
-  const [pr,...pg]=await Promise.all([leer(PRODFILE),...PAGINAS.map(p=>leer(p[0]))]);
-  parseProductos(pr.text);prodSha=pr.sha;prodDirty=false;
-  PAGINAS.forEach(([f,l],i)=>{pages[f]={doc:new DOMParser().parseFromString(pg[i].text,"text/html"),sha:pg[i].sha,dirty:false,label:l,orig:pg[i].text}});
-  for(const k in nuevasFotos)delete nuevasFotos[k];
-  $("carga").hidden=true;$("vApp").hidden=false;
-  dibujarLista();llenarPaginas();dibujarBloques();actualizarBarra();
- }catch(e){
-  $("carga").hidden=true;
-  if(e.auth||!TOKEN){mostrarLogin(e.auth?e.message:"")}else{$("vLogin").hidden=true;$("carga").hidden=false;$("carga").innerHTML=`<div class="msg bad">${esc(e.message)}</div><button class="btn" onclick="location.reload()">Reintentar</button>`}
- }
-}
-function mostrarLogin(m){$("vLogin").hidden=false;$("vApp").hidden=true;$("loginMsg").innerHTML=m?`<div class="msg bad">${esc(m)}</div>`:""}
-$("entrar").onclick=async()=>{
- const t=$("tok").value.trim();if(!t){$("loginMsg").innerHTML=`<div class="msg bad">Pega la llave primero.</div>`;return}
- TOKEN=t;$("entrar").disabled=true;$("entrar").innerHTML='<span class="spin"></span> Revisando…';
- try{await gh("/git/ref/heads/"+RAMA);ls.set("le-llave",t);$("tok").value="";await cargar()}
- catch(e){TOKEN="";$("loginMsg").innerHTML=`<div class="msg bad">${esc(e.auth?"Esa llave no funciona. Revisa que la copiaste completa.":e.message)}</div>`}
- $("entrar").disabled=false;$("entrar").textContent="Entrar";
+  await LE.gh("/git/ref/heads/"+C.RAMA,{},tok);
+  const acc={v:1,nota:"Acceso al modo edición. La llave va cifrada con la contraseña del dueño.",cuentas:[await LE.nuevaCuenta(mail,p,tok)]};
+  await LE.guardarAcceso(acc,"Acceso al modo edición: crear acceso",tok);
+  await LE.login(mail,p);ACC=acc;
+  $("cTok").value=$("cPass").value=$("cPass2").value="";
+  dentro();LE.toast("¡Acceso creado!");
+ }catch(e){msg("cMsg",e.auth?"Esa llave de GitHub no funciona. Revisa que la copiaste completa.":e.message)}
+ ocupado(b,"");
 };
-$("salir").onclick=()=>{if(hayCambios()&&!confirm("Tienes cambios sin guardar. ¿Salir igual?"))return;ls.del("le-llave");TOKEN="";location.reload()};
-
-// ===== Pestañas =====
-function tab(p){$("tProd").setAttribute("aria-pressed",p==="prod");$("tPag").setAttribute("aria-pressed",p==="pag");$("pProd").hidden=p!=="prod";$("pPag").hidden=p!=="pag";ls.set("le-tab",p)}
-$("tProd").onclick=()=>tab("prod");$("tPag").onclick=()=>tab("pag");
-if(ls.get("le-tab")==="pag")tab("pag");
-
-// ===== Productos =====
-const thumb=(f,cls="thumb")=>`<div class="${cls}">${f?`<img src="${esc(fotoURL(f))}" alt="" loading="lazy">`:"Sin foto"}</div>`;
-function dibujarLista(){
- const q=$("buscar").value.trim().toLowerCase();
- const list=PRODS.filter(p=>!q||(p.nombre+" "+p.desc).toLowerCase().includes(q));
- const cats=[...CATS,...new Set(PRODS.map(p=>p.cat).filter(c=>!CATS.includes(c)))];
- $("lista").innerHTML=cats.map(c=>{const ps=list.filter(p=>p.cat===c);if(!ps.length)return q?"":`<h3 class="cat">${esc(c)}</h3><p class="hint">Sin productos.</p>`;
-  return `<h3 class="cat">${esc(c)}</h3>`+ps.map(p=>{const min=Math.min(...p.tamanos.map(t=>+t[1]||0));return `<button class="prow" data-id="${esc(p.id)}">${thumb(p.foto)}<span style="flex:1"><b>${esc(p.nombre)}</b><small>${p.tamanos.length>1?"Desde ":""}${clp(min)} · ${p.tamanos.length} tamaño${p.tamanos.length>1?"s":""}</small>${p.destacado?'<br><span class="star">★ En “Lo más pedido”</span>':""}</span><span aria-hidden="true">›</span></button>`}).join("")}).join("")||`<p class="hint" style="margin-top:20px">No hay productos con “${esc(q)}”.</p>`;
-}
-$("buscar").oninput=dibujarLista;
-$("lista").onclick=e=>{const b=e.target.closest("[data-id]");if(b)abrirProd(b.dataset.id)};
-let cur=null;
-function abrirProd(id){cur=PRODS.find(p=>p.id===id);if(!cur)return;dibujarFicha();$("dProd").showModal();$("dpB").scrollTop=0}
-function dibujarFicha(){
- const p=cur;$("dpT").textContent=p.nombre||"Producto nuevo";
- $("dpB").innerHTML=`
- <label class="f">Foto</label>
- <div class="fotobox">${thumb(p.foto)}<div style="display:flex;flex-direction:column;gap:8px"><button class="btn sm" data-a="foto">${p.foto?"Cambiar foto":"Poner foto"}</button>${p.foto?'<button class="btn sm del" data-a="sinfoto">Quitar foto</button>':""}</div></div>
- <label class="f" for="fNom">Nombre</label><input type="text" id="fNom" value="${esc(p.nombre)}">
- <label class="f" for="fCat">Categoría</label><select id="fCat">${CATS.map(c=>`<option${c===p.cat?" selected":""}>${esc(c)}</option>`).join("")}</select>
- <label class="f" for="fDesc">Descripción</label><textarea id="fDesc">${esc(p.desc)}</textarea>
- <label class="f">Tamaños y precios</label>
- <div class="sizes" id="fSz">${p.tamanos.map((t,i)=>`<div class="sz" data-i="${i}"><input type="text" data-k="0" value="${esc(t[0])}" placeholder="Ej: 15 porciones" aria-label="Tamaño"><input type="number" inputmode="numeric" data-k="1" value="${esc(t[1])}" placeholder="Precio" aria-label="Precio"><button class="x" data-a="delsz" data-i="${i}" aria-label="Quitar tamaño"${p.tamanos.length<2?" disabled":""}>×</button><input class="min" type="number" inputmode="numeric" data-k="2" value="${esc(t[2]||"")}" placeholder="Mínimo de unidades (opcional)" aria-label="Mínimo"></div>`).join("")}</div>
- <button class="btn sm" data-a="addsz">+ Agregar tamaño</button>
- <label class="f" for="fNota">Nota para el cliente (opcional)</label><input type="text" id="fNota" value="${esc(p.nota||"")}" placeholder="Ej: Indica el sabor en el comentario.">
- <label class="chk"><input type="checkbox" id="fDest"${p.destacado?" checked":""}> Mostrar en “Lo más pedido” del inicio</label>
- <div class="row"><button class="btn" data-a="up">↑ Subir</button><button class="btn" data-a="down">↓ Bajar</button></div>
- <div class="row"><button class="btn del" data-a="borrar">Eliminar producto</button></div>`;
-}
-function leerFicha(){
- if(!cur)return;const p=cur,before=JSON.stringify(p);
- p.nombre=$("fNom").value.trim();p.cat=$("fCat").value;p.desc=$("fDesc").value.trim();p.nota=$("fNota").value.trim();p.destacado=$("fDest").checked;
- p.tamanos=[...$("fSz").querySelectorAll(".sz")].map(r=>{const v=k=>r.querySelector(`[data-k="${k}"]`).value.trim();const m=parseInt(v(2))||0;return m>1?[v(0),parseInt(v(1))||0,m]:[v(0),parseInt(v(1))||0]});
- if(JSON.stringify(p)!==before)marcarProd();
-}
-$("dpB").addEventListener("input",()=>{leerFicha();$("dpT").textContent=cur.nombre||"Producto nuevo"});
-$("dpB").addEventListener("change",leerFicha);
-$("dpB").addEventListener("click",async e=>{
- const a=e.target.closest("[data-a]");if(!a)return;const act=a.dataset.a;leerFicha();
- if(act==="foto"){const f=await elegirFoto(cur.nombre||"producto");if(f){cur.foto=f;marcarProd();dibujarFicha()}}
- else if(act==="sinfoto"){cur.foto="";marcarProd();dibujarFicha()}
- else if(act==="addsz"){cur.tamanos.push(["",0]);marcarProd();dibujarFicha();const r=$("fSz").lastElementChild;r&&r.querySelector("input").focus()}
- else if(act==="delsz"){cur.tamanos.splice(+a.dataset.i,1);marcarProd();dibujarFicha()}
- else if(act==="up"||act==="down"){const same=PRODS.filter(p=>p.cat===cur.cat),k=same.indexOf(cur),o=same[k+(act==="up"?-1:1)];if(!o){toast(act==="up"?"Ya está primero":"Ya está último");return}const i=PRODS.indexOf(cur),j=PRODS.indexOf(o);PRODS[i]=o;PRODS[j]=cur;marcarProd();toast(act==="up"?"Subido":"Bajado")}
- else if(act==="borrar"){if(!confirm(`¿Eliminar “${cur.nombre}” de la página?`))return;PRODS.splice(PRODS.indexOf(cur),1);cur=null;marcarProd();$("dProd").close();toast("Producto eliminado")}
+$("fLogin").addEventListener("submit",async e=>{e.preventDefault();
+ const b=$("lOk");msg("lMsg","");ocupado(b,"Entrando…");
+ try{ACC=await LE.login($("lMail").value,$("lPass").value);$("lPass").value="";dentro()}catch(err){msg("lMsg",err.message)}
+ ocupado(b,"");
 });
-function cerrarFicha(){
- if(cur){leerFicha();
-  if(cur._nuevo&&!cur.nombre&&!cur.desc&&!cur.foto&&cur.tamanos.every(t=>!t[0]&&!(t[1]>0))){PRODS.splice(PRODS.indexOf(cur),1);$("dProd").close();return}
-  if(!cur.nombre){toast("Ponle un nombre al producto");$("fNom").focus();return}
-  if(cur.tamanos.some(t=>!t[0]||!(t[1]>0))){toast("Cada tamaño necesita nombre y precio");return}
- }
- $("dProd").close();
+function dentro(){
+ show("vDentro");$("dMail").textContent=LE.correo();
+ listar();
 }
-$("dpOk").onclick=cerrarFicha;
-$("dProd").addEventListener("cancel",e=>{e.preventDefault();cerrarFicha()});
-$("dProd").addEventListener("close",()=>{cur=null;dibujarLista()});
-$("nuevo").onclick=()=>{
- const p={id:"",cat:CATS[0]||"Otros",nombre:"",desc:"",foto:"",tamanos:[["",0]]};
- if(!CATS.length)CATS.push("Otros");
- let base="nuevo",id=base,n=2;while(PRODS.some(x=>x.id===id))id=base+"-"+n++;p.id=id;p._nuevo=1;
- PRODS.push(p);cur=p;marcarProd();dibujarFicha();$("dProd").showModal();$("fNom").focus();
+async function listar(){
+ const yo=await LE.sha("le|"+LE.correo());
+ $("dLista").innerHTML=(ACC.cuentas||[]).map((c,i)=>`<li><span>${esc(c.pista)}${c.id===yo?" <b>(tú)</b>":""}</span>${c.id===yo?"":`<button class="le-b sm d" data-rm="${i}">Quitar</button>`}</li>`).join("");
+}
+async function guardarCuentas(nuevas,txt){ACC=await LE.leerAcceso()||ACC;const a={...ACC,cuentas:nuevas(ACC.cuentas||[])};await LE.guardarAcceso(a,"Acceso al modo edición: "+txt);ACC=a;listar()}
+$("dLista").onclick=async e=>{const i=e.target.dataset.rm;if(i==null)return;const c=ACC.cuentas[i];if(!confirm(`¿Quitar el acceso de ${c.pista}?`))return;
+ try{await guardarCuentas(cs=>cs.filter(x=>x.id!==c.id),"quitar un correo");LE.toast("Correo quitado")}catch(err){alert(err.message)}};
+$("aOk").onclick=async()=>{
+ const mail=$("aMail").value.trim(),p=$("aPass").value,b=$("aOk");msg("aMsg","");
+ if(!mailOk(mail))return msg("aMsg","Escribe un correo válido.");
+ if(p.length<C.MINCLAVE)return msg("aMsg","La contraseña debe tener al menos "+C.MINCLAVE+" caracteres.");
+ ocupado(b,"Agregando…");
+ try{const c=await LE.nuevaCuenta(mail,p,LE.token());await guardarCuentas(cs=>[...cs.filter(x=>x.id!==c.id),c],"agregar un correo");$("aMail").value=$("aPass").value="";ok("aMsg","Listo, ese correo ya puede entrar.")}
+ catch(err){msg("aMsg",err.message)}
+ ocupado(b,"");
 };
-function marcarProd(){prodDirty=true;actualizarBarra()}
-
-// Categorías
-function dibujarCats(){$("dcB").innerHTML=CATS.map((c,i)=>`<div class="catrow"><input type="text" value="${esc(c)}" data-i="${i}" aria-label="Nombre de la categoría"><button data-up="${i}" aria-label="Subir">↑</button><button data-rm="${i}" aria-label="Borrar" style="color:var(--bad)">×</button></div>`).join("")}
-$("cats").onclick=()=>{dibujarCats();$("dCats").showModal()};
-$("dcB").addEventListener("change",e=>{const i=e.target.dataset.i;if(i==null)return;const old=CATS[i],nw=e.target.value.trim();if(!nw||nw===old){e.target.value=old;return}if(CATS.includes(nw)){toast("Ya existe esa categoría");e.target.value=old;return}CATS[i]=nw;PRODS.forEach(p=>{if(p.cat===old)p.cat=nw});marcarProd()});
-$("dcB").addEventListener("click",e=>{const u=e.target.dataset.up,r=e.target.dataset.rm;
- if(u!=null&&+u>0){[CATS[u-1],CATS[u]]=[CATS[u],CATS[u-1]];marcarProd();dibujarCats()}
- if(r!=null){if(PRODS.some(p=>p.cat===CATS[r])){toast("Primero mueve o borra sus productos");return}CATS.splice(r,1);marcarProd();dibujarCats()}});
-$("dcNew").onclick=()=>{let n="Nueva categoría",k=2;while(CATS.includes(n))n="Nueva categoría "+k++;CATS.push(n);marcarProd();dibujarCats();const ins=$("dcB").querySelectorAll("input");ins[ins.length-1].select()};
-$("dcOk").onclick=()=>$("dCats").close();
-$("dCats").addEventListener("close",dibujarLista);
-
-// ===== Fotos =====
-let resolverFoto=null;
-function elegirFoto(nombre){return new Promise(res=>{resolverFoto=async file=>{
-  if(!file){res(null);return}
-  toast("Preparando foto…");
-  try{
-   const url=URL.createObjectURL(file);const im=new Image();im.src=url;await im.decode();
-   const M=1600,s=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));
-   const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
-   const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
-   const data=c.toDataURL("image/jpeg",.85);
-   const path="fotos/"+slug(nombre)+"-"+Date.now().toString(36)+".jpg";
-   nuevasFotos[path]={b64:data.split(",")[1],url:data};
-   toast("Foto lista");res(path);
-  }catch(e){toast("No se pudo abrir esa foto. Prueba con otra (JPG o PNG).");res(null)}
- };$("file").value="";$("file").click()})}
-$("file").onchange=()=>{const f=$("file").files[0];if(resolverFoto){const r=resolverFoto;resolverFoto=null;r(f||null)}};
-
-// ===== Páginas =====
-const INLINE=new Set(["I","B","EM","STRONG","BR","SMALL","SPAN","U","A","S","SUP","SUB","MARK"]);
-const BLOCK=new Set(["H1","H2","H3","H4","H5","H6","P","BLOCKQUOTE","LI","FIGCAPTION","LABEL","DT","DD","TD","TH","SUMMARY","FIGURE"]);
-const SKIP=new Set(["SCRIPT","STYLE","NOSCRIPT","TEMPLATE","SVG","BUTTON","SELECT","TEXTAREA","INPUT","IFRAME","OUTPUT"]);
-const KIND={H1:"Título principal",H2:"Título",H3:"Subtítulo",H4:"Subtítulo",P:"Texto",BLOCKQUOTE:"Cita",LI:"Punto de lista",A:"Botón o enlace",LABEL:"Etiqueta",FIGCAPTION:"Pie de foto",SMALL:"Texto pequeño"};
-const leafy=el=>[...el.querySelectorAll("*")].every(x=>INLINE.has(x.tagName));
-const region=el=>{const r=el.closest("header,nav,footer");return r?r.tagName:""};
-function bloques(doc){
- const out=[];
- (function visit(el){
-  for(const ch of el.children){
-   const t=ch.tagName;
-   if(SKIP.has(t)||ch.getAttribute("aria-hidden")==="true"||ch.hidden)continue;
-   if(t==="IMG"){out.push({type:"img",el:ch});continue}
-   if(t==="FIGURE"&&!ch.querySelector("img")&&ch.textContent.trim()){out.push({type:"slot",el:ch});continue}
-   const isBlock=BLOCK.has(t)||(INLINE.has(t)&&t!=="BR"&&!BLOCK.has(el.tagName));
-   if(isBlock&&leafy(ch)&&ch.textContent.trim()){out.push({type:"text",el:ch});continue}
-   visit(ch);
-  }
- })(doc.body);
- return out;
-}
-function llenarPaginas(){const o=PAGINAS.map(([f,l])=>`<option value="${f}">${esc(l)}</option>`).join("");$("pagSel").innerHTML=o;$("pvSel").innerHTML=`<option value="${PRODFILE}">Catálogo (Pide aquí)</option>`+o;const s=ls.get("le-pag");if(s&&pages[s])$("pagSel").value=s}
-$("pagSel").onchange=()=>{ls.set("le-pag",$("pagSel").value);dibujarBloques()};
-let BL=[];
-function dibujarBloques(){
- const f=$("pagSel").value,pg=pages[f];if(!pg)return;
- BL=bloques(pg.doc);
- let lastSec=null,html="";
- BL.forEach((b,i)=>{
-  const sec=b.el.closest("header,nav,footer,section,main,article,aside,dialog");
-  if(sec!==lastSec){lastSec=sec;const n=!sec?"Página":sec.tagName==="HEADER"?"Encabezado (todas las páginas)":sec.tagName==="NAV"?"Menú (todas las páginas)":sec.tagName==="FOOTER"?"Pie de página (todas las páginas)":sec.tagName==="DIALOG"?"Ventana del producto":(sec.querySelector("h1,h2")?.textContent.trim().slice(0,40)||"Sección");html+=`<h3 class="sec">${esc(n)}</h3>`}
-  const chg=b.el.dataset&&b.el.hasAttribute("data-le-chg")?" chg":"";
-  if(b.type==="img"){html+=`<div class="blk${chg}"><div class="kind">Foto</div><div class="imgslot">${thumb(b.el.getAttribute("src"))}<div style="display:flex;flex-direction:column;gap:8px;flex:1"><button class="btn sm" data-img="${i}">Cambiar foto</button><input type="text" data-alt="${i}" value="${esc(b.el.getAttribute("alt")||"")}" placeholder="Descripción de la foto" aria-label="Descripción de la foto"></div></div></div>`}
-  else if(b.type==="slot"){html+=`<div class="blk${chg}"><div class="kind">Foto <em>vacía</em></div><div class="imgslot">${thumb("")}<div style="flex:1"><p class="hint" style="margin:0 0 8px">${esc(b.el.textContent.trim())}</p><button class="btn sm" data-img="${i}">Poner foto</button></div></div></div>`}
-  else{
-   const t=b.el.tagName,h=/^H[1-4]$/.test(t);
-   const links=[...(t==="A"?[b.el]:[]),...b.el.querySelectorAll("a")].filter(a=>/^(https?:|mailto:|tel:)/.test(a.getAttribute("href")||""));
-   html+=`<div class="blk${chg}"><div class="kind">${esc(KIND[t]||"Texto")}${region(b.el)?"":""}</div><div class="ed${h?" h":""}" contenteditable="true" spellcheck="true" data-ed="${i}" data-one="${h||t==="A"||t==="LABEL"?1:""}">${b.el.innerHTML}</div>${links.map((a,k)=>`<input class="href" type="url" data-href="${i}" data-k="${k}" value="${esc(a.getAttribute("href")||"")}" aria-label="Enlace" placeholder="Enlace">`).join("")}${links.length?`<p class="hint">${links.length>1?"Cada recuadro de enlace dice":"El recuadro de enlace dice"} a dónde lleva al tocarlo.</p>`:""}</div>`;
-  }
- });
- $("bloques").innerHTML=html||'<p class="hint">Esta página no tiene textos para editar.</p>';
-}
-function limpiar(box){
- // deja solo formato simple y quita lo que el celular agrega al editar
- box.querySelectorAll("div,p").forEach(d=>{const f=document.createDocumentFragment();if(d.previousSibling)f.append(document.createElement("br"));f.append(...d.childNodes);d.replaceWith(f)});
- box.querySelectorAll("*").forEach(x=>{if(!INLINE.has(x.tagName))x.replaceWith(...x.childNodes)});
- box.querySelectorAll("font").forEach(x=>x.replaceWith(...x.childNodes));
- let h=box.innerHTML.replace(/&nbsp;/g," ").replace(/(<br>)+$/,"");
- return h;
-}
-function marcarPagina(f,el){pages[f].dirty=true;el.setAttribute("data-le-chg","");actualizarBarra()}
-function copiarEnTodas(f,el,origHTML,apply){
- // menú, encabezado y pie se repiten en cada página: copiar el cambio
- const r=region(el);if(!r)return;
- for(const [g] of PAGINAS){if(g===f)continue;const pg=pages[g];
-  bloques(pg.doc).forEach(b=>{if(b.el.tagName===el.tagName&&region(b.el)===r&&b.el.innerHTML===origHTML){apply(b.el);marcarPagina(g,b.el)}})}
-}
-$("bloques").addEventListener("beforeinput",e=>{
- const box=e.target.closest("[data-ed]");if(!box)return;
- if(e.inputType==="insertParagraph"||e.inputType==="insertLineBreak"){e.preventDefault();if(!box.dataset.one)document.execCommand("insertLineBreak")}
-});
-$("bloques").addEventListener("paste",e=>{const box=e.target.closest("[data-ed]");if(!box)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,box.dataset.one?t.replace(/\s*\n\s*/g," "):t)});
-$("bloques").addEventListener("input",e=>{
- const f=$("pagSel").value;
- const box=e.target.closest("[data-ed]");
- if(box){const b=BL[+box.dataset.ed];const orig=b.el.innerHTML;const nh=limpiar(box.cloneNode(true));if(nh===orig)return;b.el.innerHTML=nh;marcarPagina(f,b.el);copiarEnTodas(f,b.el,orig,x=>x.innerHTML=nh);box.closest(".blk").classList.add("chg");return}
- const hr=e.target.dataset.href;
- if(hr!=null){const b=BL[+hr],links=[...(b.el.tagName==="A"?[b.el]:[]),...b.el.querySelectorAll("a")].filter(a=>/^(https?:|mailto:|tel:)/.test(a.getAttribute("href")||"")),a=links[+e.target.dataset.k];const orig=b.el.innerHTML,origHref=a.getAttribute("href");const v=e.target.value.trim();a.setAttribute("href",v);marcarPagina(f,b.el);
-  if(b.el.tagName==="A")copiarEnTodas(f,b.el,orig,x=>x.setAttribute("href",v));else copiarEnTodas(f,b.el,orig,x=>x.querySelectorAll("a").forEach(y=>{if(y.getAttribute("href")===origHref)y.setAttribute("href",v)}));
-  e.target.closest(".blk").classList.add("chg");return}
- const al=e.target.dataset.alt;
- if(al!=null){const b=BL[+al];b.el.setAttribute("alt",e.target.value);marcarPagina(f,b.el);e.target.closest(".blk").classList.add("chg")}
-});
-$("bloques").addEventListener("click",async e=>{
- const bi=e.target.closest("[data-img]");if(!bi)return;
- const f=$("pagSel").value,b=BL[+bi.dataset.img];
- const path=await elegirFoto(f.replace(".html","")+"-foto");if(!path)return;
- if(b.type==="img"){b.el.setAttribute("src",path);b.el.removeAttribute("srcset");marcarPagina(f,b.el)}
- else{const d=b.el.ownerDocument,im=d.createElement("img");im.src=path;im.alt="Foto";im.setAttribute("style","width:100%;height:100%;object-fit:cover;display:block");const txt=b.el.textContent.trim();b.el.textContent="";b.el.append(im);b.el.style.padding="0";b.el.style.border="0";b.el.style.overflow="hidden";im.alt=txt.includes("presentación")?"Foto de presentación":"Foto";marcarPagina(f,im)}
- dibujarBloques();
-});
-
-// ===== Guardar =====
-function hayCambios(){return prodDirty||Object.values(pages).some(p=>p.dirty)}
-function nCambios(){return (prodDirty?1:0)+Object.values(pages).filter(p=>p.dirty).length}
-function actualizarBarra(msg){
- const n=nCambios();
- $("bar").hidden=!n&&!msg;
- $("st").innerHTML=msg||(n?`<b>Cambios sin guardar</b>${[prodDirty?"Productos":"",...Object.values(pages).filter(p=>p.dirty).map(p=>p.label)].filter(Boolean).join(", ")}`:"");
- $("guardar").disabled=!n;$("vista").hidden=!n;
-}
-function htmlDe(f){
- const d=pages[f].doc.cloneNode(true);
- d.querySelectorAll("[data-le-chg]").forEach(x=>x.removeAttribute("data-le-chg"));
- const m=pages[f].orig.match(/^\s*<!doctype[^>]*>\s*/i);
- return (m?m[0]:"<!doctype html>\n")+d.documentElement.outerHTML+"\n";
-}
-function validarProductos(){
- for(const p of PRODS){if(!p.nombre)return "Hay un producto sin nombre.";if(!p.tamanos.length||p.tamanos.some(t=>!t[0]||!(t[1]>0)))return `“${p.nombre}”: cada tamaño necesita nombre y precio.`}
- // ids definitivos para productos nuevos (sirven para los enlaces pedir.html#id)
- PRODS.forEach(p=>{if(p._nuevo){let b=slug(p.nombre),id=b,n=2;while(PRODS.some(x=>x!==p&&x.id===id))id=b+"-"+n++;p.id=id;delete p._nuevo}});
- return "";
-}
-let guardando=false;
-$("guardar").onclick=async()=>{
- if(guardando)return;
- const err=prodDirty?validarProductos():"";if(err){toast(err);return}
- guardando=true;$("guardar").disabled=true;$("guardar").innerHTML='<span class="spin"></span>';actualizarBarra("<b>Guardando…</b>No cierres esta página.");
- try{
-  const files=[];
-  const ver=Date.now().toString(36);
-  if(prodDirty){
-   files.push({file:PRODFILE,text:productosJS(),sha:prodSha});
-   // cambia el número de versión para que los visitantes vean los productos nuevos al tiro
-   for(const [f] of PAGINAS){const s=pages[f].doc.querySelector(`script[src^="${PRODFILE}"]`);if(s){s.setAttribute("src",PRODFILE+"?v="+ver);pages[f].dirty=true}}
-  }
-  for(const [f] of PAGINAS)if(pages[f].dirty)files.push({file:f,text:htmlDe(f),sha:pages[f].sha});
-  // revisar que nadie haya cambiado los archivos mientras tanto
-  for(const x of files){const j=await gh("/contents/"+CARPETA+x.file+"?ref="+encodeURIComponent(RAMA));if(j.sha!==x.sha)throw new Error("La página se cambió desde otro lado mientras editabas. Aprieta Descartar y vuelve a hacer el cambio.")}
-  // fotos nuevas que se siguen usando
-  const usado=productosJS()+files.map(x=>x.text).join("");
-  const fotos=Object.keys(nuevasFotos).filter(p=>usado.includes(p));
-  const ref=await gh("/git/ref/heads/"+RAMA);const base=ref.object.sha;
-  const bc=await gh("/git/commits/"+base);
-  const tree=[];
-  for(const p of fotos){const b=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content:nuevasFotos[p].b64,encoding:"base64"})});tree.push({path:CARPETA+p,mode:"100644",type:"blob",sha:b.sha})}
-  for(const x of files){const b=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content:x.text,encoding:"utf-8"})});x.newSha=b.sha;tree.push({path:CARPETA+x.file,mode:"100644",type:"blob",sha:b.sha})}
-  const t=await gh("/git/trees",{method:"POST",body:JSON.stringify({base_tree:bc.tree.sha,tree})});
-  const partes=[prodDirty?"productos":"",...files.filter(x=>x.file!==PRODFILE).map(x=>pages[x.file].label)].filter(Boolean);
-  const c=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:"Editor: cambios en "+[...new Set(partes)].join(", "),tree:t.sha,parents:[base]})});
-  await gh("/git/refs/heads/"+RAMA,{method:"PATCH",body:JSON.stringify({sha:c.sha})});
-  // listo: actualizar estado
-  for(const x of files){if(x.file===PRODFILE)prodSha=x.newSha;else{pages[x.file].sha=x.newSha;pages[x.file].orig=x.text;pages[x.file].dirty=false;pages[x.file].doc.querySelectorAll("[data-le-chg]").forEach(e=>e.removeAttribute("data-le-chg"))}}
-  prodDirty=false;
-  document.querySelectorAll(".blk.chg").forEach(b=>b.classList.remove("chg"));
-  esperarPublicacion(files[0]);
- }catch(e){
-  actualizarBarra();toast("No se guardó");alert("No se pudo guardar.\n\n"+e.message);
-  if(e.auth){ls.del("le-llave");TOKEN="";mostrarLogin(e.message)}
- }
- guardando=false;$("guardar").textContent="Guardar";actualizarBarra();
+$("pOk").onclick=async()=>{
+ const p=$("pPass").value,p2=$("pPass2").value,b=$("pOk");msg("pMsg","");
+ if(p.length<C.MINCLAVE)return msg("pMsg","La contraseña debe tener al menos "+C.MINCLAVE+" caracteres.");
+ if(p!==p2)return msg("pMsg","Las contraseñas no coinciden.");
+ ocupado(b,"Cambiando…");
+ try{const c=await LE.nuevaCuenta(LE.correo(),p,LE.token());await guardarCuentas(cs=>cs.map(x=>x.id===c.id?c:x),"cambiar contraseña");$("pPass").value=$("pPass2").value="";ok("pMsg","Contraseña cambiada.")}
+ catch(err){msg("pMsg",err.message)}
+ ocupado(b,"");
 };
-async function esperarPublicacion(x){
- const t0=Date.now();let tick=0;
- const paso=async()=>{
-  if(hayCambios())return; // empezó a editar otra cosa
-  const seg=Math.round((Date.now()-t0)/1000);
-  actualizarBarra(`<b>✓ Guardado</b>Publicando en la página… (${seg} s, suele tardar 1 minuto)`);
-  try{const r=await fetch(SITIO+x.file+"?nocache="+Date.now(),{cache:"no-store"});if(r.ok&&(await r.text())===x.text){actualizarBarra(`<b>✓ Ya está en la página</b><a href="${SITIO}" target="_blank" rel="noopener" style="color:var(--rose)">Ver página ↗</a>`);toast("¡Listo! Ya se ve en la página");setTimeout(()=>{if(!hayCambios())actualizarBarra()},20000);return}}catch(e){}
-  if(Date.now()-t0>6*60000){actualizarBarra(`<b>✓ Guardado</b>La página se actualizará en unos minutos.`);return}
-  setTimeout(paso,tick++<3?8000:15000);
- };
- paso();
-}
-window.addEventListener("beforeunload",e=>{if(hayCambios()){e.preventDefault();e.returnValue=""}});
-
-// ===== Vista previa =====
-function previa(f){
- const prodsInline=`<script>${productosJS().replace(/<\/script/gi,"<\\/script")}<\/script>`;
- let h=f===PRODFILE?htmlDe("pedir.html"):htmlDe(f);
- h=h.replace(/<script src="productos\.js[^"]*"><\/script>/,prodsInline);
- for(const p in nuevasFotos)h=h.split(p).join(nuevasFotos[p].url);
- // fotos nuevas de productos (rutas dentro del JS)
- h=h.replace("<head>",`<head><base href="${SITIO}" target="_blank">`);
- $("pvF").srcdoc=h;
-}
-$("vista").onclick=()=>{const f=$("pProd").hidden?$("pagSel").value:PRODFILE;$("pvSel").value=f;previa(f);$("dPrev").showModal()};
-$("pvSel").onchange=()=>previa($("pvSel").value);
-$("pvOk").onclick=()=>$("dPrev").close();
-$("dPrev").addEventListener("close",()=>{$("pvF").srcdoc=""});
-
-// ===== Inicio =====
-if(TOKEN)cargar();else{$("carga").hidden=true;mostrarLogin("")}
+$("salir").onclick=()=>{LE.cerrar();show("vLogin")};
+inicio();
 })();
 </script>
 </body>
