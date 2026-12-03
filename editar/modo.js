@@ -3,7 +3,7 @@
 if(window.LEmodo)return;
 const cargarJS=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("No se pudo cargar el editor"));document.head.append(s)});
 const pendiente=[];window.LEmodo={abrir:()=>pendiente.push(1)};
-if(!window.LE)await cargarJS("/editar/comun.js?v=3");
+if(!window.LE)await cargarJS("/editar/comun.js?v=4");
 const LE=window.LE,C=LE.C,esc=LE.esc,clp=LE.clp;
 LE.estilos();
 const css=document.createElement("style");css.textContent=`
@@ -13,6 +13,7 @@ body.le-on{padding-bottom:150px!important}
 .le-on .le-im{outline:3px dashed #b5646a;outline-offset:-3px;cursor:pointer}
 .le-on #lista [data-id],.le-on #slider a{outline:2px dashed #b5646aaa;outline-offset:-2px}
 .le-on #floatcart{display:none!important}
+.le-may{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;font-size:12px;font-weight:700;color:#b78a6b}.le-may .le-in{padding:8px 10px;font-size:15px}
 .le-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483600;background:#fff;border-top:2px solid #b5646a;box-shadow:0 -6px 24px #3d2f3126;padding:10px 12px calc(10px + env(safe-area-inset-bottom));color:#3d2f31}
 .le-bar .le-in2{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
 .le-st{font-size:13px;line-height:1.35;color:#6e5d5f}.le-st b{color:#b5646a;font-size:14px;margin-right:6px}
@@ -83,7 +84,7 @@ function emparejar(){
 // ===== Barra inferior =====
 function barra(){
  if(!bar){bar=document.createElement("div");bar.className="le-ui le-bar";document.body.append(bar)}
- const conProd=!!P&&archivo==="pedir.html";
+ const conProd=!!P&&(archivo==="pedir.html"||archivo==="mayoristas.html");
  bar.innerHTML=`<div class="le-in2"><div class="le-st" id="le-st"></div><div id="le-lks"></div><div class="le-btns">
  ${conProd?'<button class="le-b sm r" data-a="nuevo">+ Producto</button><button class="le-b sm" data-a="cats">Categorías</button>':""}
  <button class="le-b sm" data-a="salir">Salir</button><button class="le-b sm f" data-a="guardar" id="le-g">Guardar</button></div></div>`;
@@ -92,7 +93,7 @@ function barra(){
 function hay(){return pageDirty||prodDirty||ops.size>0}
 function estado(msg){
  if(!bar)return;
- bar.querySelector("#le-st").innerHTML=msg||(hay()?"<b>✎ Cambios sin guardar</b>Aprieta Guardar para publicarlos.":`<b>✎ Modo edición</b>${P&&archivo==="pedir.html"?"Toca un producto, un texto o una foto.":P?"Toca un texto o una foto. Los productos se editan en Pide aquí.":"Toca un texto o una foto para cambiarla."}`);
+ bar.querySelector("#le-st").innerHTML=msg||(hay()?"<b>✎ Cambios sin guardar</b>Aprieta Guardar para publicarlos.":`<b>✎ Modo edición</b>${P&&(archivo==="pedir.html"||archivo==="mayoristas.html")?"Toca un producto, un texto o una foto.":P?"Toca un texto o una foto. Los productos se editan en Pide aquí.":"Toca un texto o una foto para cambiarla."}`);
  bar.querySelector("#le-g").disabled=!hay();
 }
 function linkBox(el){
@@ -152,8 +153,6 @@ async function cambiarFoto(el){
 // ===== Productos =====
 function refrescar(){
  const b=document.getElementById("buscar");if(b)b.dispatchEvent(new Event("input"));
- const s=document.getElementById("slider");
- if(s&&P)s.innerHTML=P.prods.filter(p=>p.destacado).map(p=>`<a href="pedir.html#${p.id}"><div class="pimg">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`:"Foto pronto"}</div><div class="b"><h3>${esc(p.nombre)}</h3><b>Desde ${clp(Math.min(...p.tamanos.map(t=>t[1])))}</b></div></a>`).join("");
  document.querySelectorAll("img").forEach(i=>{const a=i.getAttribute("src");if(nuevas[a])i.src=nuevas[a].url});
 }
 const fotoURL=f=>!f?"":nuevas[f]?nuevas[f].url:f;
@@ -180,7 +179,8 @@ function ficha(){
  <label class="le-l" for="le-cat">Categoría</label><select class="le-in" id="le-cat">${P.cats.map(c=>`<option${c===p.cat?" selected":""}>${esc(c)}</option>`).join("")}</select>
  <label class="le-l" for="le-desc">Descripción</label><textarea class="le-in" id="le-desc">${esc(p.desc)}</textarea>
  <label class="le-l">Tamaños y precios</label>
- <div id="le-sz">${p.tamanos.map((t,i)=>`<div class="le-sz"><input class="le-in" type="text" data-k="0" value="${esc(t[0])}" placeholder="Ej: 15 porciones" aria-label="Tamaño"><input class="le-in" type="number" inputmode="numeric" data-k="1" value="${esc(t[1]||"")}" placeholder="Precio" aria-label="Precio"><button class="le-x" data-a="delsz" data-i="${i}" aria-label="Quitar tamaño"${p.tamanos.length<2?" disabled":""}>×</button><input class="le-in le-min" type="number" inputmode="numeric" data-k="2" value="${esc(t[2]||"")}" placeholder="Mínimo de unidades (opcional)" aria-label="Mínimo"></div>`).join("")}</div>
+ <div id="le-sz">${p.tamanos.map((t,i)=>`<div class="le-sz"><input class="le-in" type="text" data-k="0" value="${esc(t[0])}" placeholder="Ej: 15 porciones" aria-label="Tamaño"><input class="le-in" type="number" inputmode="numeric" data-k="1" value="${esc(t[1]||"")}" placeholder="Precio" aria-label="Precio"><button class="le-x" data-a="delsz" data-i="${i}" aria-label="Quitar tamaño"${p.tamanos.length<2?" disabled":""}>×</button><input class="le-in le-min" type="number" inputmode="numeric" data-k="2" value="${esc(t[2]||"")}" placeholder="Mínimo de unidades (opcional)" aria-label="Mínimo"><div class="le-may"><span>Por mayor (neto):</span><input class="le-in" type="number" inputmode="numeric" data-k="3" value="${esc(((p.mayor||[])[i]||[])[0]||"")}" placeholder="desde $100 mil" aria-label="Precio mayorista desde 100 mil"><input class="le-in" type="number" inputmode="numeric" data-k="4" value="${esc(((p.mayor||[])[i]||[])[1]||"")}" placeholder="desde $200 mil" aria-label="Precio mayorista desde 200 mil"></div></div>`).join("")}</div>
+ <p class="le-hint">Los precios por mayor son para el catálogo de cafeterías. Déjalos vacíos si ese tamaño no se vende por mayor.</p>
  <button class="le-b sm" data-a="addsz">+ Agregar tamaño</button>
  <label class="le-l" for="le-nota">Nota para el cliente (opcional)</label><input class="le-in" type="text" id="le-nota" value="${esc(p.nota||"")}" placeholder="Ej: Indica el sabor en el comentario.">
  <label class="le-chk"><input type="checkbox" id="le-dest"${p.destacado?" checked":""}> Mostrar en “Lo más pedido” del inicio</label>
@@ -188,9 +188,11 @@ function ficha(){
  <div class="le-row"><button class="le-b d" data-a="borrar">Eliminar producto</button></div>`;
 }
 function leerFicha(){
- if(!cur)return;const p=cur,canon=p=>JSON.stringify([p.nombre,p.cat,p.desc,p.nota||"",!!p.destacado,p.tamanos,p.foto,p.foto2||""]),antes=canon(p),q=s=>dp.querySelector(s);
+ if(!cur)return;const p=cur,canon=p=>JSON.stringify([p.nombre,p.cat,p.desc,p.nota||"",!!p.destacado,p.tamanos,p.foto,p.foto2||"",p.mayor||null]),antes=canon(p),q=s=>dp.querySelector(s);
  p.nombre=q("#le-nom").value.trim();p.cat=q("#le-cat").value;p.desc=q("#le-desc").value.trim();p.nota=q("#le-nota").value.trim();p.destacado=q("#le-dest").checked;
  p.tamanos=[...dp.querySelectorAll(".le-sz")].map(r=>{const v=k=>r.querySelector(`[data-k="${k}"]`).value.trim(),m=parseInt(v(2))||0;return m>1?[v(0),parseInt(v(1))||0,m]:[v(0),parseInt(v(1))||0]});
+ const rows=[...dp.querySelectorAll(".le-sz")],may=rows.map(r=>{const a=parseInt(r.querySelector('[data-k="3"]').value)||0,b=parseInt(r.querySelector('[data-k="4"]').value)||0;return a||b?[a||b,b||a]:null});
+ if(may.some(Boolean))p.mayor=may;else delete p.mayor;
  if(!p.nota)delete p.nota;if(!p.destacado)delete p.destacado;
  if(canon(p)!==antes){prodDirty=true;estado()}
 }
@@ -198,8 +200,8 @@ async function accionFicha(e){
  const a=e.target.closest("[data-a]");if(!a)return;const act=a.dataset.a;leerFicha();
  if(act==="foto"){const f=await LE.elegirArchivo();if(!f)return;try{LE.toast("Preparando foto…");const x=await LE.prepararFoto(f,(cur.nombre||"producto")+(a.dataset.f==="foto2"?"-trozo":""));nuevas[x.path]={b64:x.b64,url:x.url};cur[a.dataset.f||"foto"]=x.path;prodDirty=true;ficha();estado()}catch(err){LE.toast("No se pudo abrir esa foto. Prueba con otra (JPG o PNG).")}}
  else if(act==="sinfoto"){const k=a.dataset.f||"foto";if(k==="foto2")delete cur.foto2;else cur.foto="";prodDirty=true;ficha()}
- else if(act==="addsz"){cur.tamanos.push(["",0]);ficha();const r=dp.querySelectorAll(".le-sz");r[r.length-1].querySelector("input").focus()}
- else if(act==="delsz"){cur.tamanos.splice(+a.dataset.i,1);prodDirty=true;ficha()}
+ else if(act==="addsz"){cur.tamanos.push(["",0]);if(cur.mayor)cur.mayor.push(null);ficha();const r=dp.querySelectorAll(".le-sz");r[r.length-1].querySelector("input").focus()}
+ else if(act==="delsz"){cur.tamanos.splice(+a.dataset.i,1);if(cur.mayor){cur.mayor.splice(+a.dataset.i,1);if(!cur.mayor.some(Boolean))delete cur.mayor}prodDirty=true;ficha()}
  else if(act==="up"||act==="down"){const same=P.prods.filter(p=>p.cat===cur.cat),k=same.indexOf(cur),o=same[k+(act==="up"?-1:1)];if(!o){LE.toast(act==="up"?"Ya está primero":"Ya está último");return}const i=P.prods.indexOf(cur),j=P.prods.indexOf(o);P.prods[i]=o;P.prods[j]=cur;prodDirty=true;LE.toast(act==="up"?"Subido":"Bajado")}
  else if(act==="borrar"){if(!confirm(`¿Eliminar “${cur.nombre}” de la página?`))return;P.prods.splice(P.prods.indexOf(cur),1);cur=null;prodDirty=true;dp.close();LE.toast("Producto eliminado. Falta Guardar.")}
  estado();
