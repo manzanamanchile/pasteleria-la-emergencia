@@ -3,7 +3,7 @@
 if(window.LEmodo)return;
 const cargarJS=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("No se pudo cargar el editor"));document.head.append(s)});
 const pendiente=[];window.LEmodo={abrir:()=>pendiente.push(1)};
-if(!window.LE)await cargarJS("/editar/comun.js?v=1");
+if(!window.LE)await cargarJS("/editar/comun.js?v=2");
 const LE=window.LE,C=LE.C,esc=LE.esc,clp=LE.clp;
 LE.estilos();
 const css=document.createElement("style");css.textContent=`
