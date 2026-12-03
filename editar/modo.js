@@ -3,7 +3,7 @@
 if(window.LEmodo)return;
 const cargarJS=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("No se pudo cargar el editor"));document.head.append(s)});
 const pendiente=[];window.LEmodo={abrir:()=>pendiente.push(1)};
-if(!window.LE)await cargarJS("/editar/comun.js?v=2");
+if(!window.LE)await cargarJS("/editar/comun.js?v=3");
 const LE=window.LE,C=LE.C,esc=LE.esc,clp=LE.clp;
 LE.estilos();
 const css=document.createElement("style");css.textContent=`
@@ -174,8 +174,8 @@ function abrirProd(id){
 function ficha(){
  const p=cur;dp.querySelector("#le-pt").textContent=p.nombre||"Producto nuevo";
  dp.querySelector("#le-pb").innerHTML=`
- <label class="le-l">Foto</label>
- <div class="le-foto">${th(p.foto)}<div style="display:flex;flex-direction:column;gap:8px"><button class="le-b sm" data-a="foto">${p.foto?"Cambiar foto":"Poner foto"}</button>${p.foto?'<button class="le-b sm d" data-a="sinfoto">Quitar foto</button>':""}</div></div>
+ ${[["foto","Foto del producto entero"],["foto2","Foto del trozo (se alterna con la otra)"]].map(([k,t])=>`<label class="le-l">${t}</label>
+ <div class="le-foto">${th(p[k])}<div style="display:flex;flex-direction:column;gap:8px"><button class="le-b sm" data-a="foto" data-f="${k}">${p[k]?"Cambiar foto":"Poner foto"}</button>${p[k]?`<button class="le-b sm d" data-a="sinfoto" data-f="${k}">Quitar foto</button>`:""}</div></div>`).join("")}
  <label class="le-l" for="le-nom">Nombre</label><input class="le-in" type="text" id="le-nom" value="${esc(p.nombre)}">
  <label class="le-l" for="le-cat">Categoría</label><select class="le-in" id="le-cat">${P.cats.map(c=>`<option${c===p.cat?" selected":""}>${esc(c)}</option>`).join("")}</select>
  <label class="le-l" for="le-desc">Descripción</label><textarea class="le-in" id="le-desc">${esc(p.desc)}</textarea>
@@ -188,7 +188,7 @@ function ficha(){
  <div class="le-row"><button class="le-b d" data-a="borrar">Eliminar producto</button></div>`;
 }
 function leerFicha(){
- if(!cur)return;const p=cur,canon=p=>JSON.stringify([p.nombre,p.cat,p.desc,p.nota||"",!!p.destacado,p.tamanos,p.foto]),antes=canon(p),q=s=>dp.querySelector(s);
+ if(!cur)return;const p=cur,canon=p=>JSON.stringify([p.nombre,p.cat,p.desc,p.nota||"",!!p.destacado,p.tamanos,p.foto,p.foto2||""]),antes=canon(p),q=s=>dp.querySelector(s);
  p.nombre=q("#le-nom").value.trim();p.cat=q("#le-cat").value;p.desc=q("#le-desc").value.trim();p.nota=q("#le-nota").value.trim();p.destacado=q("#le-dest").checked;
  p.tamanos=[...dp.querySelectorAll(".le-sz")].map(r=>{const v=k=>r.querySelector(`[data-k="${k}"]`).value.trim(),m=parseInt(v(2))||0;return m>1?[v(0),parseInt(v(1))||0,m]:[v(0),parseInt(v(1))||0]});
  if(!p.nota)delete p.nota;if(!p.destacado)delete p.destacado;
@@ -196,8 +196,8 @@ function leerFicha(){
 }
 async function accionFicha(e){
  const a=e.target.closest("[data-a]");if(!a)return;const act=a.dataset.a;leerFicha();
- if(act==="foto"){const f=await LE.elegirArchivo();if(!f)return;try{LE.toast("Preparando foto…");const x=await LE.prepararFoto(f,cur.nombre||"producto");nuevas[x.path]={b64:x.b64,url:x.url};cur.foto=x.path;prodDirty=true;ficha();estado()}catch(err){LE.toast("No se pudo abrir esa foto. Prueba con otra (JPG o PNG).")}}
- else if(act==="sinfoto"){cur.foto="";prodDirty=true;ficha()}
+ if(act==="foto"){const f=await LE.elegirArchivo();if(!f)return;try{LE.toast("Preparando foto…");const x=await LE.prepararFoto(f,(cur.nombre||"producto")+(a.dataset.f==="foto2"?"-trozo":""));nuevas[x.path]={b64:x.b64,url:x.url};cur[a.dataset.f||"foto"]=x.path;prodDirty=true;ficha();estado()}catch(err){LE.toast("No se pudo abrir esa foto. Prueba con otra (JPG o PNG).")}}
+ else if(act==="sinfoto"){const k=a.dataset.f||"foto";if(k==="foto2")delete cur.foto2;else cur.foto="";prodDirty=true;ficha()}
  else if(act==="addsz"){cur.tamanos.push(["",0]);ficha();const r=dp.querySelectorAll(".le-sz");r[r.length-1].querySelector("input").focus()}
  else if(act==="delsz"){cur.tamanos.splice(+a.dataset.i,1);prodDirty=true;ficha()}
  else if(act==="up"||act==="down"){const same=P.prods.filter(p=>p.cat===cur.cat),k=same.indexOf(cur),o=same[k+(act==="up"?-1:1)];if(!o){LE.toast(act==="up"?"Ya está primero":"Ya está último");return}const i=P.prods.indexOf(cur),j=P.prods.indexOf(o);P.prods[i]=o;P.prods[j]=cur;prodDirty=true;LE.toast(act==="up"?"Subido":"Bajado")}
@@ -206,7 +206,7 @@ async function accionFicha(e){
 }
 function cerrarProd(){
  if(cur){leerFicha();
-  if(cur._nuevo&&!cur.nombre&&!cur.desc&&!cur.foto&&cur.tamanos.every(t=>!t[0]&&!(t[1]>0))){P.prods.splice(P.prods.indexOf(cur),1);dp.close();return}
+  if(cur._nuevo&&!cur.nombre&&!cur.desc&&!cur.foto&&!cur.foto2&&cur.tamanos.every(t=>!t[0]&&!(t[1]>0))){P.prods.splice(P.prods.indexOf(cur),1);dp.close();return}
   if(!cur.nombre){LE.toast("Ponle un nombre al producto");dp.querySelector("#le-nom").focus();return}
   if(cur.tamanos.some(t=>!t[0]||!(t[1]>0))){LE.toast("Cada tamaño necesita nombre y precio");return}
  }

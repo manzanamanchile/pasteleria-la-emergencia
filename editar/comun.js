@@ -144,7 +144,9 @@ function parseProductos(text){
  return {head:i>0?text.slice(0,i):"",cats:[...(w.CATEGORIAS||[])],prods:JSON.parse(JSON.stringify(w.PRODUCTOS||[]))};
 }
 function productosJS(P){
- const clean=p=>{const o={id:p.id,cat:p.cat,nombre:p.nombre,desc:p.desc||"",foto:p.foto||""};if(p.destacado)o.destacado=true;o.tamanos=p.tamanos.map(t=>t[2]?[t[0],+t[1],+t[2]]:[t[0],+t[1]]);if(p.nota)o.nota=p.nota;return o};
+ const clean=p=>{const o={id:p.id,cat:p.cat,nombre:p.nombre,desc:p.desc||"",foto:p.foto||""};if(p.foto2)o.foto2=p.foto2;if(p.destacado)o.destacado=true;o.tamanos=p.tamanos.map(t=>t[2]?[t[0],+t[1],+t[2]]:[t[0],+t[1]]);if(p.nota)o.nota=p.nota;
+  for(const k in p)if(!(k in o)&&!k.startsWith("_")&&!["foto2","destacado","nota"].includes(k))o[k]=p[k]; // conserva campos que agregue la web
+  return o};
  return P.head+"window.CATEGORIAS = "+JSON.stringify(P.cats)+";\nwindow.PRODUCTOS = [\n "+P.prods.map(p=>JSON.stringify(clean(p))).join(",\n ")+"\n];\n";
 }
 
