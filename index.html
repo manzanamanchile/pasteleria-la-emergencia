@@ -38,7 +38,7 @@
 </header>
 <nav class="mn" id="mn"><a href="index.html" aria-current="page">Inicio</a><a href="pedir.html">Pide aquí</a><a href="nosotros.html">Quiénes somos</a><a href="cafeterias.html">Cafeterías</a><a href="contacto.html">Contacto</a></nav>
 
-<section class="hero"><div class="hi"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?fm=jpg&amp;q=75&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Torta con frambuesas"></div><div class="txt"><h1>Pasteleria             <i>a tiempo</i></h1><p>Tortas, Pastelería y Cockteleria hecha a mano para esos pedidos que son urgentes.</p><div class="choose"><a class="opt f" href="pedir.html"><b>Pide aquí</b><span>Tortas y pasteles para tu casa o tu celebración</span></a><a class="opt" href="cafeterias.html"><b>¿Buscas precio mayorista?</b><span>Para cafeterías y negocios, con descuento</span></a></div></div></section>
+<section class="hero"><div class="hi"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?fm=jpg&amp;q=75&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Torta con frambuesas"></div><div class="txt"><h1>Pasteleria             <i>a tiempo</i></h1><p>Tortas, Pastelería y Cockteleria hecha a mano para esos pedidos que son urgentes.</p><div class="choose"><a class="opt f" href="pedir.html"><b>Pide aquí</b><span>Tortas y pasteles para tu casa o tu celebración</span></a><a class="opt" href="cafeterias.html"><b>¿Buscas precio mayorista?</b><span>Para cafeterías y negocios que necesitan factura</span></a></div></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>Lo más pedido</h2><div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button></div></div><div class="slider" id="slider"></div><p class="c" style="margin-top:26px"><a class="btn" href="pedir.html">Ver todo el catálogo</a></p></div></section>
 <section class="sec story blush"><div class="wrap"><h2>Nuestra historia</h2><div class="orn">✦</div><p>Partí el 2018 haciendo pasteles y cosas de cóctel como un hobby, para mi casa y para cercanos que me empezaron a pedir. Con cursos, harto esfuerzo y el boca a boca, hoy tenemos nuestro propio taller.</p><blockquote>“Es La Emergencia porque la gran mayoría de los pedidos llegan a última hora.<br>¡Por favor, ayúdame! Necesito una torta!<br>Y obvio Nunca puedo decir que no a mis clientes”</blockquote><p style="margin-top:26px"><a class="btn" href="nosotros.html">Conocer más</a></p></div></section>
 
@@ -52,6 +52,7 @@ s.innerHTML=window.PRODUCTOS.filter(p=>p.destacado).map(p=>`<a href="pedir.html#
 setInterval(()=>document.documentElement.classList.toggle("trozo"),10000);
 document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>s.scrollBy({left:+b.dataset.dir*s.clientWidth*.8,behavior:"smooth"}));
 }</script>
+
 
 
 
