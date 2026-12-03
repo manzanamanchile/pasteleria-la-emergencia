@@ -11,7 +11,7 @@ const C={
  PRODFILE:"productos.js",
  PAGINAS:[["index.html","Inicio"],["pedir.html","Pide aquí"],["nosotros.html","Quiénes somos"],["cafeterias.html","Cafeterías"],["contacto.html","Contacto"]],
  ITER:600000,
- MINCLAVE:10
+ MINCLAVE:12
 };
 C.SITIO=C.ORIGEN+C.CARPETA;
 C.API="https://api.github.com/repos/"+C.REPO;
