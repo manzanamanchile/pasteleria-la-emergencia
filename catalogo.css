@@ -79,3 +79,4 @@ dialog::backdrop{background:rgba(61,47,49,.5)}
 .minbox{background:var(--blush);padding:10px 12px;font-size:14px;line-height:1.45;margin-bottom:10px}.minbox:empty{display:none}
 .mayorinfo{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:14px;font-size:14px;color:var(--soft)}.mayorinfo b{color:var(--ink)}
 [hidden]{display:none!important}
+.pagehead p b{color:var(--ink)}.pagehead p+p{margin-top:8px;font-size:15px}
