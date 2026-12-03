@@ -1,0 +1,36 @@
+:root{--bg:#fffdfb;--ink:#3d2f31;--soft:#6e5d5f;--rose:#b5646a;--blush:#f8ecea;--stripe:#ecc9c7;--line:#f1e1dc;--gold:#b78a6b;--card:#fff;--wa:#1f8f4e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Nunito",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;margin:0;line-height:1.05}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px);width:100%}
+.awning{height:24px;background:repeating-linear-gradient(90deg,var(--stripe) 0 28px,var(--bg) 28px 56px);border-bottom:1px solid var(--stripe)}
+.top{text-align:center;padding:20px 0 10px;position:relative}
+.logo{text-decoration:none;font:italic 500 clamp(32px,5vw,50px) "Bodoni Moda",serif}
+.logo small{display:block;font:700 11px "Nunito";letter-spacing:.45em;text-transform:uppercase;color:var(--gold);font-style:normal}
+.mb,.cartbtn{position:absolute;top:32px;background:none;border:0;font:700 13px "Nunito";letter-spacing:.25em;text-transform:uppercase;cursor:pointer;color:var(--ink);padding:8px 0}
+.mb{left:max(5vw,16px)}
+.cartbtn{right:max(5vw,16px);display:flex;gap:8px;align-items:center}
+.cartbtn .n{background:var(--rose);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;letter-spacing:0;padding:0 6px}
+.cartbtn .n[hidden]{display:none}
+@media(max-width:760px){.mb,.cartbtn{top:6px;font-size:12px;letter-spacing:.15em}.top{padding-top:44px}}
+.mn{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 30px;max-height:0;overflow:hidden;transition:max-height .35s;border-bottom:1px solid var(--line)}
+.mn.open{max-height:240px;padding:14px 16px}
+.mn a{font:700 13px "Nunito";letter-spacing:.25em;text-transform:uppercase;text-decoration:none;padding:4px 0}
+.mn a[aria-current=page]{color:var(--rose)}
+.btn{display:inline-block;text-decoration:none;padding:13px 28px;border:1px solid var(--ink);letter-spacing:.2em;text-transform:uppercase;font:700 12px "Nunito";margin:8px 6px 0;background:none;color:var(--ink);cursor:pointer}
+.btn.f{background:var(--ink);color:#fff}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.sec{padding:clamp(56px,8vw,110px) 0}
+.c{text-align:center}
+.sec h2,.pagehead h1{font-size:clamp(36px,5vw,58px)}
+.orn{color:#d4a9a5;letter-spacing:.5em;margin:10px 0 36px;text-align:center}
+.pagehead{background:var(--blush);padding:clamp(44px,6vw,80px) 0;text-align:center}
+.pagehead p{max-width:52ch;margin:14px auto 0;color:var(--soft)}
+.blush{background:var(--blush)}
+footer{background:#f3e3df;padding:40px 0;text-align:center;font-size:14px;margin-top:auto}
+footer .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;margin:12px 0}
+footer .flogo{font:italic 500 28px "Bodoni Moda",serif}

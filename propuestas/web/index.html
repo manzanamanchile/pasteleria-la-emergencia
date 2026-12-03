@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pastelería La Emergencia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Pastelería artesanal en Villa Alemana: tortas, kuchen, pies y pastelitos hechos a mano, también para pedidos de última hora. Pide por WhatsApp.">
+<meta property="og:title" content="Pastelería La Emergencia">
+<meta property="og:description" content="Pastelería artesanal en Villa Alemana: tortas, kuchen, pies y pastelitos hechos a mano, también para pedidos de última hora. Pide por WhatsApp.">
+<meta property="og:image" content="https://pastelerialaemergencia.cl/fotos/sacher.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(78vh,680px);background:var(--blush)}
+.hero .hi{background:#f3e6e4;display:grid;place-items:center;overflow:hidden}.hero .hi img{width:100%;height:100%;object-fit:cover}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px max(5vw,16px)}
+.hero h1{font-size:clamp(42px,5.6vw,76px)}.hero h1 i{color:var(--rose)}.hero p{max-width:38ch;color:var(--soft)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .hi{aspect-ratio:1}}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:#fff;font-size:18px;cursor:pointer;color:var(--ink)}
+.slider{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.slider a{flex:0 0 min(260px,74vw);scroll-snap-align:start;text-decoration:none;background:#fff;border:1px solid var(--line)}
+.slider .pimg{aspect-ratio:4/5;background:var(--blush);display:grid;place-items:center;color:#c9a19c;font:italic 500 18px "Bodoni Moda",serif;overflow:hidden}.slider .pimg img{width:100%;height:100%;object-fit:cover}
+.slider .b{padding:16px 18px 20px;text-align:center}.slider h3{font-size:23px}.slider b{color:var(--rose);letter-spacing:.06em}
+.story .wrap{max-width:780px;text-align:center}.story p{font-size:18px;color:#5d4d4f}.story blockquote{font:italic 500 clamp(22px,2.6vw,30px)/1.35 "Bodoni Moda",serif;margin:26px 0 0}
+</style></head>
+<body>
+<div class="awning"></div>
+<header class="top">
+  <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mn">☰ Menú</button>
+  <a class="logo" href="index.html">La Emergencia<small>Pastelería · Villa Alemana</small></a>
+  <a class="cartbtn" id="cartbtn" href="pedir.html" role="button">Pedido <span class="n" id="cartn" hidden>0</span></a>
+</header>
+<nav class="mn" id="mn"><a href="index.html" aria-current="page">Inicio</a><a href="pedir.html">Pide aquí</a><a href="nosotros.html">Quiénes somos</a><a href="cafeterias.html">Cafeterías</a><a href="contacto.html">Contacto</a></nav>
+
+<section class="hero"><div class="hi"><img src="fotos/sacher.jpg" alt="Trozo de torta Sacher"></div><div class="txt"><h1>El arte de llegar <i>a tiempo</i></h1><p>Tortas y pastelería hecha a mano en Villa Alemana, también para esos pedidos que son para mañana.</p><div><a class="btn f" href="pedir.html">Pide aquí</a><a class="btn" href="cafeterias.html">Cafeterías</a></div></div></section>
+<section class="sec"><div class="wrap"><div class="head"><h2>Lo más pedido</h2><div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button></div></div><div class="slider" id="slider"></div><p class="c" style="margin-top:26px"><a class="btn" href="pedir.html">Ver todo el catálogo</a></p></div></section>
+<section class="sec story blush"><div class="wrap"><h2>Nuestra historia</h2><div class="orn">✦</div><p>Partí el 2018 haciendo pasteles y cosas de cóctel como un hobby, para mi casa y para cercanos que me empezaron a pedir. Con cursos, harto esfuerzo y el boca a boca, hoy tenemos nuestro propio taller.</p><blockquote>“Le pusimos La Emergencia porque la gran mayoría de los pedidos llegan a última hora: “¡Por favor, ayúdame! Necesito una torta para mañana” o “pastelitos de cóctel urgente”. Nunca puedo decir que no, y empiezo a trabajar altiro.”</blockquote><p style="margin-top:26px"><a class="btn" href="nosotros.html">Conocer más</a></p></div></section>
+
+<footer><div class="wrap"><div class="flogo">La Emergencia</div><div class="row"><a href="https://wa.me/56956684927" target="_blank" rel="noopener">WhatsApp +56 9 5668 4927</a><a href="https://www.instagram.com/pasteleria.laemergencia/" target="_blank" rel="noopener">Instagram</a><span>Villa Alemana · 9:00 a 19:00 h</span><span>Despacho con costo adicional</span></div><small>© <span id="y"></span> Pastelería La Emergencia</small></div></footer>
+<script src="menu.js"></script>
+<script src="productos.js"></script><script>{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clp=n=>"$"+Math.round(n).toLocaleString("es-CL");
+const s=document.getElementById("slider");
+s.innerHTML=window.PRODUCTOS.filter(p=>p.destacado).map(p=>`<a href="pedir.html#${p.id}"><div class="pimg">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`:"Foto pronto"}</div><div class="b"><h3>${esc(p.nombre)}</h3><b>Desde ${clp(Math.min(...p.tamanos.map(t=>t[1])))}</b></div></a>`).join("");
+document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>s.scrollBy({left:+b.dataset.dir*s.clientWidth*.8,behavior:"smooth"}));
+}</script></body>
+</html>
