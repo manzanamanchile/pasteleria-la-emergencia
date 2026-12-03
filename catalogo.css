@@ -71,3 +71,11 @@ dialog::backdrop{background:rgba(61,47,49,.5)}
 .off{opacity:.4;pointer-events:none}
 @media(max-width:560px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pcard h3{font-size:17px;line-height:1.15}.pcard .pb{padding:10px 12px 14px}.pcard .sz{font-size:12px}.pimg{font-size:15px}}
 .toast{width:max-content;max-width:calc(100% - 32px)}
+/* catálogo mayorista */
+.pimg .dto{position:absolute;top:10px;left:10px;background:var(--rose);color:#fff;font:700 14px "Nunito";letter-spacing:.04em;padding:6px 10px;z-index:1}
+.pcard .from s,.price s{color:var(--soft);font-weight:400;margin-right:4px}
+.pcard .from small{font-weight:400;color:var(--soft);letter-spacing:0}
+.ahorro{display:block;color:var(--rose);font-weight:700;font-size:14px}.ahorro.t2{color:var(--soft);font-weight:400}
+.minbox{background:var(--blush);padding:10px 12px;font-size:14px;line-height:1.45;margin-bottom:10px}.minbox:empty{display:none}
+.mayorinfo{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:14px;font-size:14px;color:var(--soft)}.mayorinfo b{color:var(--ink)}
+[hidden]{display:none!important}

@@ -34,3 +34,7 @@ h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;margin:0;line-h
 footer{background:#f3e3df;padding:40px 0;text-align:center;font-size:14px;margin-top:auto}
 footer .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;margin:12px 0}
 footer .flogo{font:italic 500 28px "Bodoni Moda",serif}
+/* dos fotos por producto: entera y trozo, cambian juntas cada 10 s */
+.pimg{position:relative}.pimg img.t2{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.trozo .pimg img.t2{opacity:1}
+@media(prefers-reduced-motion:reduce){.pimg img.t2{transition:none}}

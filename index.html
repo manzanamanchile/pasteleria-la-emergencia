@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&amp;family=Nunito:wght@400;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 <style>
 .hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(78vh,680px);background:var(--blush)}
 .hero .hi{background:#f3e6e4;display:grid;place-items:center;overflow:hidden}.hero .hi img{width:100%;height:100%;object-fit:cover}
@@ -23,6 +23,10 @@
 .slider a{flex:0 0 min(260px,74vw);scroll-snap-align:start;text-decoration:none;background:#fff;border:1px solid var(--line)}
 .slider .pimg{aspect-ratio:4/5;background:var(--blush);display:grid;place-items:center;color:#c9a19c;font:italic 500 18px "Bodoni Moda",serif;overflow:hidden}.slider .pimg img{width:100%;height:100%;object-fit:cover}
 .slider .b{padding:16px 18px 20px;text-align:center}.slider h3{font-size:23px}.slider b{color:var(--rose);letter-spacing:.06em}
+.choose{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+.choose .opt{flex:1 1 230px;max-width:300px;display:flex;flex-direction:column;gap:4px;text-decoration:none;border:1px solid var(--ink);padding:16px 18px;color:var(--ink);background:#fff;transition:transform .2s}
+.choose .opt:hover{transform:translateY(-2px)}.choose .opt b{font:700 13px "Nunito";letter-spacing:.18em;text-transform:uppercase}.choose .opt span{font-size:14px;color:var(--soft)}
+.choose .opt.f{background:var(--ink);color:#fff}.choose .opt.f span{color:#eadcdc}
 .story .wrap{max-width:780px;text-align:center}.story p{font-size:18px;color:#5d4d4f}.story blockquote{font:italic 500 clamp(22px,2.6vw,30px)/1.35 "Bodoni Moda",serif;margin:26px 0 0}
 </style></head>
 <body>
@@ -34,17 +38,18 @@
 </header>
 <nav class="mn" id="mn"><a href="index.html" aria-current="page">Inicio</a><a href="pedir.html">Pide aquí</a><a href="nosotros.html">Quiénes somos</a><a href="cafeterias.html">Cafeterías</a><a href="contacto.html">Contacto</a></nav>
 
-<section class="hero"><div class="hi"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?fm=jpg&amp;q=75&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Torta con frambuesas"></div><div class="txt"><h1>Pasteleria           <i>a tiempo</i></h1><p>Tortas, Pastelería y Cockteleria hecha a mano para esos pedidos que son urgentes.</p><div><a class="btn f" href="pedir.html">PIDE AQUI</a><a class="btn" href="cafeterias.html">¿BUSCAS PRECIO MAYORISTA?</a></div></div></section>
+<section class="hero"><div class="hi"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?fm=jpg&amp;q=75&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Torta con frambuesas"></div><div class="txt"><h1>Pasteleria           <i>a tiempo</i></h1><p>Tortas, Pastelería y Cockteleria hecha a mano para esos pedidos que son urgentes.</p><div class="choose"><a class="opt f" href="pedir.html"><b>Pide aquí</b><span>Tortas y pasteles para tu casa o tu celebración</span></a><a class="opt" href="cafeterias.html"><b>¿Buscas precio mayorista?</b><span>Para cafeterías y negocios, con descuento</span></a></div></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>Lo más pedido</h2><div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button></div></div><div class="slider" id="slider"></div><p class="c" style="margin-top:26px"><a class="btn" href="pedir.html">Ver todo el catálogo</a></p></div></section>
 <section class="sec story blush"><div class="wrap"><h2>Nuestra historia</h2><div class="orn">✦</div><p>Partí el 2018 haciendo pasteles y cosas de cóctel como un hobby, para mi casa y para cercanos que me empezaron a pedir. Con cursos, harto esfuerzo y el boca a boca, hoy tenemos nuestro propio taller.</p><blockquote>“Es La Emergencia porque la gran mayoría de los pedidos llegan a última hora.<br>¡Por favor, ayúdame! Necesito una torta!<br>Y obvio Nunca puedo decir que no a mis clientes”</blockquote><p style="margin-top:26px"><a class="btn" href="nosotros.html">Conocer más</a></p></div></section>
 
 <footer><div class="wrap"><div class="flogo">La Emergencia</div><div class="row"><a href="https://wa.me/56956684927" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/pasteleria.laemergencia/" target="_blank" rel="noopener">Instagram</a><span>Villa Alemana · 9:00 a 19:00 h</span><span></span></div><small>© <span id="y"></span> Pastelería La Emergencia</small></div></footer>
 <script src="menu.js?v=5"></script>
-<script src="productos.js?v=mx7zalnl"></script><script>{
+<script src="productos.js?v=fotos2"></script><script>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clp=n=>"$"+Math.round(n).toLocaleString("es-CL");
 const s=document.getElementById("slider");
-s.innerHTML=window.PRODUCTOS.filter(p=>p.destacado).map(p=>`<a href="pedir.html#${p.id}"><div class="pimg">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`:"Foto pronto"}</div><div class="b"><h3>${esc(p.nombre)}</h3><b>Desde ${clp(Math.min(...p.tamanos.map(t=>t[1])))}</b></div></a>`).join("");
+s.innerHTML=window.PRODUCTOS.filter(p=>p.destacado).map(p=>`<a href="pedir.html#${p.id}"><div class="pimg">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`:"Foto pronto"}${p.foto2?`<img class="t2" src="${esc(p.foto2)}" alt="Trozo de ${esc(p.nombre)}" loading="lazy">`:""}</div><div class="b"><h3>${esc(p.nombre)}</h3><b>Desde ${clp(Math.min(...p.tamanos.map(t=>t[1])))}</b></div></a>`).join("");
+setInterval(()=>document.documentElement.classList.toggle("trozo"),10000);
 document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>s.scrollBy({left:+b.dataset.dir*s.clientWidth*.8,behavior:"smooth"}));
 }</script>
 
