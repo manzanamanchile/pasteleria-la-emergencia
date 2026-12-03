@@ -183,13 +183,12 @@ function ficha(){
  <p class="le-hint">Los precios por mayor son para el catálogo de cafeterías. Déjalos vacíos si ese tamaño no se vende por mayor.</p>
  <button class="le-b sm" data-a="addsz">+ Agregar tamaño</button>
  <label class="le-l" for="le-nota">Nota para el cliente (opcional)</label><input class="le-in" type="text" id="le-nota" value="${esc(p.nota||"")}" placeholder="Ej: Indica el sabor en el comentario.">
- <label class="le-chk"><input type="checkbox" id="le-dest"${p.destacado?" checked":""}> Mostrar en “Lo más pedido” del inicio</label>
  <div class="le-row"><button class="le-b" data-a="up">↑ Subir</button><button class="le-b" data-a="down">↓ Bajar</button></div>
  <div class="le-row"><button class="le-b d" data-a="borrar">Eliminar producto</button></div>`;
 }
 function leerFicha(){
  if(!cur)return;const p=cur,canon=p=>JSON.stringify([p.nombre,p.cat,p.desc,p.nota||"",!!p.destacado,p.tamanos,p.foto,p.foto2||"",p.mayor||null]),antes=canon(p),q=s=>dp.querySelector(s);
- p.nombre=q("#le-nom").value.trim();p.cat=q("#le-cat").value;p.desc=q("#le-desc").value.trim();p.nota=q("#le-nota").value.trim();p.destacado=q("#le-dest").checked;
+ p.nombre=q("#le-nom").value.trim();p.cat=q("#le-cat").value;p.desc=q("#le-desc").value.trim();p.nota=q("#le-nota").value.trim();
  p.tamanos=[...dp.querySelectorAll(".le-sz")].map(r=>{const v=k=>r.querySelector(`[data-k="${k}"]`).value.trim(),m=parseInt(v(2))||0;return m>1?[v(0),parseInt(v(1))||0,m]:[v(0),parseInt(v(1))||0]});
  const rows=[...dp.querySelectorAll(".le-sz")],may=rows.map(r=>{const a=parseInt(r.querySelector('[data-k="3"]').value)||0,b=parseInt(r.querySelector('[data-k="4"]').value)||0;return a||b?[a||b,b||a]:null});
  if(may.some(Boolean))p.mayor=may;else delete p.mayor;
