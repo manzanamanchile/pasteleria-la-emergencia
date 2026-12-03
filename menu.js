@@ -1,9 +1,14 @@
 {
-const $=s=>document.getElementById(s);
-const menu=$("menu"),scrim=$("scrim"),mb=$("menubtn");
-function setMenu(o){menu.classList.toggle("open",o);menu.setAttribute("aria-hidden",!o);scrim.hidden=!o;mb.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":"";if(o)$("menuclose").focus()}
-mb.addEventListener("click",()=>setMenu(true));$("menuclose").addEventListener("click",()=>{setMenu(false);mb.focus()});scrim.addEventListener("click",()=>setMenu(false));
-menu.addEventListener("click",e=>{if(e.target.closest("a[href^='#']"))setMenu(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open"))setMenu(false)});
-const y=$("y");if(y)y.textContent=new Date().getFullYear();
+const b=document.getElementById("mb"),m=document.getElementById("mn");
+if(b&&m){b.addEventListener("click",()=>{const o=!m.classList.contains("open");m.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})}
+const y=document.getElementById("y");if(y)y.textContent=new Date().getFullYear();
+// contador del carrito en todas las páginas
+try{const c=JSON.parse(localStorage.getItem("le-carrito")||"[]");const n=c.length;const el=document.getElementById("cartn");if(el){el.textContent=n;el.hidden=!n}}catch(e){}
+}
+// Ruedita ⚙ del menú: modo edición (pide correo y contraseña; el código está en /editar/)
+{
+const m=document.getElementById("mn");
+const cargar=abrir=>{if(window.LEmodo){if(abrir)window.LEmodo.abrir();return}const s=document.createElement("script");s.src="/editar/modo.js?v=1";s.onload=()=>{if(abrir&&window.LEmodo)window.LEmodo.abrir()};document.head.appendChild(s)};
+if(m){const a=document.createElement("a");a.href="#";a.className="le-rueda";a.setAttribute("aria-label","Configuración");a.title="Configuración";a.textContent="⚙";a.style.cssText="font-size:18px;letter-spacing:0";a.addEventListener("click",e=>{e.preventDefault();cargar(true)});m.appendChild(a)}
+try{if(sessionStorage.getItem("le-token"))cargar(false)}catch(e){}
 }

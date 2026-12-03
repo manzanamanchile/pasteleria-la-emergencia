@@ -4,128 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pide aquí · Pastelería La Emergencia</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Catálogo de Pastelería La Emergencia: tortas, tortas heladas, kuchen, pies, pastelitos y pasteles XL. Arma tu pedido y envíalo por WhatsApp.">
 <meta property="og:title" content="Pide aquí · Pastelería La Emergencia">
 <meta property="og:description" content="Catálogo de Pastelería La Emergencia: tortas, tortas heladas, kuchen, pies, pastelitos y pasteles XL. Arma tu pedido y envíalo por WhatsApp.">
-<meta property="og:type" content="website">
 <meta property="og:image" content="https://pastelerialaemergencia.cl/fotos/sacher.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="catalogo.css?v=2">
 </head>
 <body>
-<nav class="nav"><div class="wrap">
-  <button class="menubtn" id="menubtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <a class="brand" href="index.html"><div class="dot">LE</div><span class="bname"><span class="pre">Pastelería </span>La Emergencia</span></a>
-  <a class="navcta" href="pedir.html">Pide aquí</a>
-</div></nav>
+<div class="awning"></div>
+<header class="top">
+  <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mn">☰ Menú</button>
+  <a class="logo" href="index.html">La Emergencia<small>Pastelería · Villa Alemana</small></a>
+  <a class="cartbtn" id="cartbtn" href="pedir.html" role="button">Pedido <span class="n" id="cartn" hidden>0</span></a>
+</header>
+<nav class="mn" id="mn"><a href="index.html">Inicio</a><a href="pedir.html" aria-current="page">Pide aquí</a><a href="nosotros.html">Quiénes somos</a><a href="cafeterias.html">Cafeterías</a><a href="contacto.html">Contacto</a></nav>
+
+<header class="pagehead"><div class="wrap"><h1>Pide aquí</h1><p>Abre un producto, elige tamaño y cantidad, y agrégalo a tu pedido. Al final lo envías por WhatsApp y te confirmamos.</p></div></header>
+<div class="bar"><div class="wrap"><div class="chips" id="chips"></div><input class="search" id="buscar" type="search" placeholder="Buscar producto" aria-label="Buscar producto"></div></div>
+<main class="wrap" id="lista" style="padding-bottom:20px"></main>
+<p class="note wrap">Precios por producto entero. Pedidos con al menos un día de anticipación, sujetos a confirmación. Despacho con costo adicional.</p>
+<dialog id="ficha" aria-label="Producto"><button class="x" id="cerrarficha" type="button" aria-label="Cerrar">✕</button><div id="fichain"></div></dialog>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="menu" id="menu" aria-label="Menú" aria-hidden="true">
-  <div class="menuhead"><span class="bname">La Emergencia</span><button type="button" class="close" id="menuclose" aria-label="Cerrar menú">✕</button></div>
-  <ul>
-    <li><a href="index.html">Inicio</a></li>
-    <li><a href="pedir.html" aria-current="page">Pide aquí</a></li>
-    <li><a href="nosotros.html">Quiénes somos</a></li>
-    <li><a href="cafeterias.html">Cafeterías</a></li>
-    <li><a href="contacto.html">Contacto</a></li>
-  </ul>
-  <div class="menufoot">
-    <a href="https://wa.me/56956684927" target="_blank" rel="noopener">WhatsApp +56 9 5668 4927</a>
-    <a href="https://www.instagram.com/pasteleria.laemergencia/" target="_blank" rel="noopener">Instagram</a>
-    <span>Villa Alemana · 9:00 a 19:00 h</span>
-  </div>
+<aside class="drawer" id="drawer" aria-label="Tu pedido" aria-hidden="true">
+ <div class="dh"><h2>Tu pedido</h2><button type="button" id="cerrarcart" aria-label="Cerrar">✕</button></div>
+ <div class="dbody"><div id="lines"></div></div>
+ <div class="dfoot">
+  <div class="tot"><span>Total</span><span id="tot">$0</span></div>
+  <label class="fld">Tu nombre<input id="nom" type="text" autocomplete="name"></label>
+  <div class="two"><label class="fld">¿Para cuándo?<input id="fec" type="date"></label><label class="fld">Entrega<select id="ent"><option>Retiro en el taller</option><option>Despacho</option></select></label></div>
+  <label class="fld" id="dir" hidden>Dirección de despacho<input id="diri" type="text" autocomplete="street-address"></label>
+  <label class="fld">Comentario (sabores, variedades, saludo)<textarea id="com" rows="2"></textarea></label>
+  <a class="btn wa" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+  <p class="small">Se abre WhatsApp con tu pedido ya escrito. Te confirmamos disponibilidad y el costo del despacho.</p>
+ </div>
 </aside>
+<button class="floatcart" id="floatcart" type="button" hidden>Ver pedido</button>
+<div class="toast" id="toast" role="status"><span id="toastm"></span><button type="button" id="vercart">Ver pedido</button></div>
 
-<section class="catalog" id="catalogo"><div class="wrap">
-  <p class="eyebrow">Pide aquí</p>
-  <h1 class="sec-title">Elige y pide por WhatsApp</h1>
-  <p class="lead">Suma productos con el botón + y al final envía el pedido ya escrito por WhatsApp. Te confirmamos la fecha de entrega.</p>
-  <div class="tabs" id="tabs"></div>
-  <div class="grid" id="grid"></div>
-  <div class="cart" id="cart" hidden>
-    <div class="sum" id="cartsum"></div>
-    <button type="button" id="clear">Vaciar</button>
-    <a id="cartwa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
-  </div>
-  <p class="note">Precios por torta o producto entero. Los pedidos se confirman por WhatsApp según disponibilidad. Despacho con costo adicional.</p>
-</div></section>
-
-
-<footer>© <span id="y"></span> Pastelería La Emergencia · Villa Alemana · <a href="https://www.instagram.com/pasteleria.laemergencia/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/56956684927" target="_blank" rel="noopener">WhatsApp</a></footer>
+<footer><div class="wrap"><div class="flogo">La Emergencia</div><div class="row"><a href="https://wa.me/56956684927" target="_blank" rel="noopener">WhatsApp +56 9 5668 4927</a><a href="https://www.instagram.com/pasteleria.laemergencia/" target="_blank" rel="noopener">Instagram</a><span>Villa Alemana · 9:00 a 19:00 h</span><span>Despacho con costo adicional</span></div><small>© <span id="y"></span> Pastelería La Emergencia</small></div></footer>
 <script src="menu.js"></script>
-<script>
-{
-const WA="56956684927";
-const FOTOS={"Torta Sacher":"fotos/sacher.jpg","Torta helada merengue frambuesa":"fotos/frambuesa.jpg"};
-// [nombre, descripción, precio, tamaño, mínimo]
-const CATS=[
- {n:"Tortas",items:[
-  ["Torta Tres Leches","Bizcocho de vainilla con crema tres leches y manjar, con remojo de tres leches.",[["6 a 8 porciones",17000],["15 porciones",27000],["20 porciones",37000]]],
-  ["Torta Holandesa","Hojarasca con crema tres leches, mermelada de frambuesa y manjar.",[["6 a 8 porciones",17000],["15 porciones",27000],["20 porciones",37000]]],
-  ["Torta Holandesa de sabor","Hojarasca con mermelada, manjar y crema de maracuyá, lúcuma, frambuesa, naranja o chocolate.",[["6 a 8 porciones",17000],["15 porciones",27000],["20 porciones",37000]]],
-  ["Torta Amor","Hojarasca con crema pastelera, mermelada de frambuesa, manjar, chantilly y frambuesas.",[["6 a 8 porciones",17000],["15 porciones",27000],["20 porciones",37000]]],
-  ["Torta Panqueque Naranja","Capas de panqueque con crema de naranja.",[["6 a 8 porciones",17000],["15 porciones",27000],["20 porciones",37000]]],
-  ["Torta Sacher","Bizcocho de chocolate con ganache, mermelada de frambuesa y manjar.",[["6 a 8 porciones",17000],["15 porciones",27000],["20 porciones",37000]]],
-  ["Torta Seis Sabores","Bizcocho de vainilla y chocolate con chantilly, frambuesa, crema pastelera y manjar.",[["20 porciones",37000]]],
-  ["Torta Chocolate Chantilly","Bizcocho de chocolate con chantilly de chocolate.",[["15 porciones",27000],["20 porciones",37000]]],
-  ["Torta Matilda","Bizcocho extra húmedo de cacao con ganache de chocolate.",[["15 porciones",27000]]],
-  ["Torta Plátano Nuez","Hojarasca con crema de plátano, crema de manjar y nuez.",[["15 porciones",27000]]],
-  ["Torta Red Velvet","Bizcocho rojo de cacao con crema de queso.",[["15 porciones",30000],["20 porciones",40000]]],
-  ["Torta Tiramisú","Bizcocho con café y crema de queso.",[["15 porciones",30000]]]]},
- {n:"Tortas heladas",items:[
-  ["Torta helada merengue lúcuma","Capas de merengue con crema de lúcuma, con o sin manjar.",[["6 a 8 porciones",17000]]],
-  ["Torta helada merengue frambuesa","Capas de merengue con crema de frambuesa.",[["6 a 8 porciones",17000]]],
-  ["Torta helada merengue maracuyá","Capas de merengue con crema de maracuyá.",[["6 a 8 porciones",17000]]]]},
- {n:"Kuchen, tartaletas y pies",items:[
-  ["Kuchen de nuez","Masa crujiente con nuez y leche condensada.",[["Grande",15000]]],
-  ["Kuchen de frutas","Masa crujiente con crema pastelera y manzana canela, durazno o frutos rojos, horneado.",[["Grande",15000]]],
-  ["Tartaleta de frutas","Masa crujiente, crema pastelera y mix de frutas.",[["Grande",15000]]],
-  ["Pie de limón","Masa crujiente, curd de limón y merengue suizo.",[["Grande",15000]]],
-  ["Pie de maracuyá","Masa crujiente, curd de maracuyá y merengue suizo.",[["Grande",15000]]]]},
- {n:"Surtido de pastelitos",items:[
-  ["Surtido de pastelitos, ciento","100 unidades surtidas, puedes escoger hasta 5 variedades: maicenas, maicenas de chocolate, alfajores, brownies, cachitos, delicias, empolvados, palmeras, tacitas, mini pie de limón, mini pie de maracuyá y mini kuchen de nuez.",[["100 unidades",35000]]],
-  ["Surtido de pastelitos, 50 unidades","50 unidades surtidas, puedes escoger hasta 3 variedades de las mismas del ciento.",[["50 unidades",18000]]]]},
- {n:"Pasteles XL y otros",items:[
-  ["Chilenito XL","Hojarascas con manjar y merengue.",[["Unidad",1500,10]]],
-  ["Cachito XL","Relleno de manjar.",[["Unidad",1500,10]]],
-  ["Palmera XL","Hojaldre crujiente y caramelizado.",[["Unidad",1500,10]]],
-  ["Maicena XL","Blanca o de chocolate, con manjar.",[["Unidad",1500,10]]],
-  ["Merengue XL","Merengue grande y crujiente.",[["Unidad",1500,10]]],
-  ["Empolvado XL","Relleno de manjar.",[["Unidad",1500,10]]],
-  ["Rollo de canela","Masa dulce con canela, azúcar y mantequilla, con frosting de queso crema.",[["Unidad",1500,15]]],
-  ["Queque de vainilla","Queque entero.",[["Entero",8000]]]]}
-];
-const items=[];
-CATS.forEach((c,ci)=>c.items.forEach(([name,desc,sizes])=>items.push({cat:ci,name,desc,sizes,s:0,q:sizes.map(()=>0)})));
-const $=s=>document.getElementById(s);
-const clp=n=>"$"+Math.round(n).toLocaleString("es-CL");
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let tab=-1;
-function tabs(){$("tabs").innerHTML=[["Todo",-1],...CATS.map((c,i)=>[c.n,i])].map(([n,i])=>`<button type="button" data-t="${i}" aria-pressed="${tab===i}">${esc(n)}</button>`).join("")}
-function grid(){
- $("grid").innerHTML=items.map((it,ii)=>{if(tab!==-1&&it.cat!==tab)return"";const [lab,price,min]=it.sizes[it.s];const q=it.q[it.s];const f=FOTOS[it.name];
- return `<article class="card"><div class="ph">${f?`<img src="${esc(f)}" alt="${esc(it.name)}" loading="lazy">`:"Foto pronto"}</div><div class="body">
- <h3>${esc(it.name)}</h3>
- ${it.sizes.length>1?`<div class="tabs" style="margin:2px 0">${it.sizes.map((s,si)=>`<button type="button" data-i="${ii}" data-s="${si}" aria-pressed="${si===it.s}" style="padding:4px 10px;font-size:12px">${esc(s[0])}</button>`).join("")}</div>`:`<div class="size">${esc(lab)}${min?` · mínimo ${min}`:""}</div>`}
- <p>${esc(it.desc)}</p>
- <div class="row"><span class="price">${clp(price)}</span><div class="qty"><button type="button" data-i="${ii}" data-d="-1" aria-label="Quitar" ${q?"":"disabled"}>−</button><output>${q}</output><button type="button" data-i="${ii}" data-d="1" aria-label="Agregar">+</button></div></div>
- </div></article>`}).join("");
-}
-function cart(){
- const lines=[];let total=0,n=0;
- items.forEach(it=>it.sizes.forEach(([lab,price],si)=>{const q=it.q[si];if(q){lines.push(`- ${q} x ${it.name} (${lab}): ${clp(q*price)}`);total+=q*price;n+=q}}));
- $("cart").hidden=!n;
- $("cartsum").innerHTML=`${clp(total)}<small>${n} producto${n>1?"s":""} en tu pedido</small>`;
- $("cartwa").href=`https://wa.me/${WA}?text=`+encodeURIComponent(["Hola, quiero hacer un pedido a Pastelería La Emergencia:","",...lines,"","Total: "+clp(total)].join("\n"));
-}
-function update(){tabs();grid();cart()}
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;tab=+b.dataset.t;update()});
-$("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const it=items[+b.dataset.i];
- if(b.dataset.s!=null){it.s=+b.dataset.s}else{const min=it.sizes[it.s][2]||1,q=it.q[it.s];it.q[it.s]=+b.dataset.d>0?(q?q+1:min):(q<=min?0:q-1)}update()});
-$("clear").addEventListener("click",()=>{items.forEach(i=>i.q=i.q.map(()=>0));update()});
-update();
-}
-</script>
+<script src="productos.js?v=2"></script>
+<script src="catalogo.js?v=2"></script>
 </body>
 </html>
