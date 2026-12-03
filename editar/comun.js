@@ -5,7 +5,7 @@ if(window.LE)return;
 const C={
  REPO:"manzanamanchile/pasteleria-la-emergencia",
  RAMA:"claude/project-thread-30xx8c",      // rama que publica GitHub Pages
- CARPETA:"propuestas/web/",                 // carpeta de la web dentro del repositorio
+ CARPETA:"",                                // carpeta de la web dentro del repositorio ("" = raíz)
  ORIGEN:"https://pastelerialaemergencia.cl/",
  ACCESO:"editar/acceso.json",
  PRODFILE:"productos.js",
