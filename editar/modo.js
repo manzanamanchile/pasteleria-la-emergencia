@@ -3,7 +3,7 @@
 if(window.LEmodo)return;
 const cargarJS=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("No se pudo cargar el editor"));document.head.append(s)});
 const pendiente=[];window.LEmodo={abrir:()=>pendiente.push(1)};
-if(!window.LE)await cargarJS("/editar/comun.js?v=4");
+if(!window.LE)await cargarJS("/editar/comun.js?v=5");
 const LE=window.LE,C=LE.C,esc=LE.esc,clp=LE.clp;
 LE.estilos();
 const css=document.createElement("style");css.textContent=`
@@ -84,7 +84,7 @@ function emparejar(){
 // ===== Barra inferior =====
 function barra(){
  if(!bar){bar=document.createElement("div");bar.className="le-ui le-bar";document.body.append(bar)}
- const conProd=!!P&&(archivo==="pedir.html"||archivo==="mayoristas.html");
+ const conProd=!!P&&(archivo==="pedir.html"||archivo==="cafeterias.html");
  bar.innerHTML=`<div class="le-in2"><div class="le-st" id="le-st"></div><div id="le-lks"></div><div class="le-btns">
  ${conProd?'<button class="le-b sm r" data-a="nuevo">+ Producto</button><button class="le-b sm" data-a="cats">Categorías</button>':""}
  <button class="le-b sm" data-a="salir">Salir</button><button class="le-b sm f" data-a="guardar" id="le-g">Guardar</button></div></div>`;
@@ -93,7 +93,7 @@ function barra(){
 function hay(){return pageDirty||prodDirty||ops.size>0}
 function estado(msg){
  if(!bar)return;
- bar.querySelector("#le-st").innerHTML=msg||(hay()?"<b>✎ Cambios sin guardar</b>Aprieta Guardar para publicarlos.":`<b>✎ Modo edición</b>${P&&(archivo==="pedir.html"||archivo==="mayoristas.html")?"Toca un producto, un texto o una foto.":P?"Toca un texto o una foto. Los productos se editan en Pide aquí.":"Toca un texto o una foto para cambiarla."}`);
+ bar.querySelector("#le-st").innerHTML=msg||(hay()?"<b>✎ Cambios sin guardar</b>Aprieta Guardar para publicarlos.":`<b>✎ Modo edición</b>${P&&(archivo==="pedir.html"||archivo==="cafeterias.html")?"Toca un producto, un texto o una foto.":P?"Toca un texto o una foto. Los productos se editan en Pide aquí.":"Toca un texto o una foto para cambiarla."}`);
  bar.querySelector("#le-g").disabled=!hay();
 }
 function linkBox(el){

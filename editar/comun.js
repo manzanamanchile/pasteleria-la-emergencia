@@ -9,7 +9,7 @@ const C={
  ORIGEN:"https://pastelerialaemergencia.cl/",
  ACCESO:"editar/acceso.json",
  PRODFILE:"productos.js",
- PAGINAS:[["index.html","Inicio"],["pedir.html","Pide aquí"],["nosotros.html","Quiénes somos"],["cafeterias.html","Cafeterías"],["contacto.html","Contacto"],["mayoristas.html","Por mayor"]],
+ PAGINAS:[["index.html","Inicio"],["pedir.html","Pide aquí"],["nosotros.html","Quiénes somos"],["cafeterias.html","Cafeterías (por mayor)"],["contacto.html","Contacto"]],
  ITER:600000,
  MINCLAVE:12
 };
