@@ -42,5 +42,5 @@ window.PRODUCTOS = [
  {"id":"merengue-xl","cat":"Pasteles XL y otros","nombre":"Merengue XL","desc":"Merengue grande y crujiente.","foto":"https://images.unsplash.com/photo-1775409774922-3cc5b31e55fc?fm=jpg&q=70&w=800&auto=format&fit=crop","tamanos":[["Unidad",1500,10]],"mayor":[[1200,1000]]},
  {"id":"empolvado-xl","cat":"Pasteles XL y otros","nombre":"Empolvado XL","desc":"Relleno de manjar.","foto":"","tamanos":[["Unidad",1500,10]],"mayor":[[1200,1000]]},
  {"id":"rollo-canela","cat":"Pasteles XL y otros","nombre":"Rollo de canela","desc":"Masa dulce con canela, azúcar y mantequilla, con frosting de queso crema.","foto":"https://images.unsplash.com/photo-1764281469526-e1c378515e6f?fm=jpg&q=70&w=800&auto=format&fit=crop","tamanos":[["Unidad",1500,15]],"mayor":[[1500,1200]]},
- {"id":"queque-vainilla","cat":"Pasteles XL y otros","nombre":"Queque de vainilla","desc":"Queque entero.","foto":"https://images.unsplash.com/photo-1645442083959-adf016a9641a?fm=jpg&q=70&w=800&auto=format&fit=crop","tamanos":[["Entero",8000]],"mayor":[null]}
+ {"id":"queque-vainilla","cat":"Pasteles XL y otros","nombre":"Queque de vainilla","desc":"Queque entero.","foto":"fotos/queque-vainilla.jpg","tamanos":[["Entero",8000]],"mayor":[null]}
 ];
