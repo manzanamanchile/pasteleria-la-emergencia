@@ -25,9 +25,9 @@ adb shell am start -W -n $P/.MainActivity; sleep 4
 tap "Elegir fotos"; sleep 6
 adb exec-out screencap -p > $O/4-selector.png
 cp $O/ui.xml $O/ui-app.xml
-tap "foto.jpg"; sleep 2
+adb shell input tap 221 700; sleep 4
 adb exec-out screencap -p > $O/5-selector2.png
-tap "Seleccionar\|Select\|Abrir\|Open\|Listo\|Done"; sleep 4
+tap "Select\|Open\|Done"; sleep 4
 adb exec-out screencap -p > $O/6-foto-elegida.png
 fin
 adb exec-out screencap -p > $O/7-abajo-foto.png
