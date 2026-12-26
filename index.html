@@ -8,9 +8,8 @@
 <meta property="og:description" content="Pastelería artesanal en Villa Alemana: tortas, kuchen, pies y pastelitos hechos a mano, también para pedidos de última hora. Pide por WhatsApp.">
 <meta property="og:image" content="https://pastelerialaemergencia.cl/fotos/sacher.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&amp;family=Nunito:wght@400;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="fuentes/fuentes.css?v=1">
+<link rel="stylesheet" href="estilo.css?v=4">
 <style>
 .hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(78vh,680px);background:var(--blush)}
 .hero .hi{background:#f3e6e4;display:grid;place-items:center;overflow:hidden}.hero .hi img{width:100%;height:100%;object-fit:cover}
@@ -26,18 +25,21 @@
 <body>
 <div class="awning"></div>
 <header class="top">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
   <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mn">☰ Menú</button>
   <a class="logo" href="index.html">La Emergencia<small>Pastelería · Villa Alemana</small></a>
   <a class="cartbtn" id="cartbtn" href="pedir.html" role="button">Pedido <span class="n" id="cartn" hidden="">0</span></a>
 </header>
 <nav class="mn" id="mn"><a href="index.html" aria-current="page">Inicio</a><a href="pedir.html">Pide aquí</a><a href="nosotros.html">Quiénes somos</a><a href="cafeterias.html">Cafeterías</a><a href="contacto.html">Contacto</a></nav>
 
+<main id="contenido" tabindex="-1">
 <section class="hero"><div class="hi"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?fm=jpg&amp;q=75&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Torta con frambuesas"></div><div class="txt"><h1>Pasteleria             <i>a tiempo</i></h1><p>Tortas, Pastelería y Cockteleria hecha a mano para esos pedidos que son urgentes.</p><div class="choose"><a class="opt f" href="pedir.html"><b>Pide aquí</b><span>Tortas y pasteles para tu casa o tu celebración</span></a><a class="opt" href="cafeterias.html"><b>¿Buscas precio mayorista?</b><span>Para cafeterías y negocios que necesitan factura</span></a></div></div></section>
 
 <section class="sec story blush"><div class="wrap"><h2>Nuestra historia</h2><div class="orn">✦</div><p>Partí el 2018 haciendo pasteles y cosas de cóctel como un hobby, para mi casa y para cercanos que me empezaron a pedir. Con cursos, harto esfuerzo y el boca a boca, hoy tenemos nuestro propio taller.</p><blockquote>“Es La Emergencia porque la gran mayoría de los pedidos llegan a última hora.<br>¡Por favor, ayúdame! Necesito una torta!<br>Y obvio Nunca puedo decir que no a mis clientes”</blockquote><p style="margin-top:26px"><a class="btn" href="nosotros.html">Conocer más</a></p></div></section>
 
-<footer><div class="wrap"><div class="flogo">La Emergencia</div><div class="row"><a href="https://wa.me/56956684927" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/pasteleria.laemergencia/" target="_blank" rel="noopener">Instagram</a><span>Villa Alemana · 9:00 a 19:00 h</span><span></span></div><small>© <span id="y"></span> Pastelería La Emergencia</small></div></footer>
-<script src="menu.js?v=8"></script>
+</main>
+<footer><div class="wrap"><div class="flogo">La Emergencia</div><div class="row"><a href="https://wa.me/56956684927" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/pasteleria.laemergencia/" target="_blank" rel="noopener">Instagram</a><span>Villa Alemana · 9:00 a 19:00 h</span><span></span></div><div class="row legales"><a href="terminos.html">Términos y condiciones</a><a href="devoluciones.html">Cambios y devoluciones</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div><p class="empresa">Antonella Andrea Forno Chodin Elaboración de Productos de Panadería y Pastelería E.I.R.L. · RUT 78.019.982-2 · Santa Elena 0859, Villa Alemana</p><small>© <span id="y"></span> Pastelería La Emergencia</small></div></footer>
+<script src="menu.js?v=9"></script>
 
 
 

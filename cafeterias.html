@@ -8,14 +8,14 @@
 <meta property="og:description" content="Precios mayoristas de Pastelería La Emergencia para cafeterías y negocios, con descuento en pedidos desde $100.000 neto.">
 <meta property="og:image" content="https://pastelerialaemergencia.cl/fotos/sacher.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&amp;family=Nunito:wght@400;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
-<link rel="stylesheet" href="catalogo.css?v=4">
+<link rel="stylesheet" href="fuentes/fuentes.css?v=1">
+<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="catalogo.css?v=5">
 </head>
 <body>
 <div class="awning"></div>
 <header class="top">
+  <a class="salto" href="#lista">Saltar al contenido</a>
   <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mn">☰ Menú</button>
   <a class="logo" href="index.html">La Emergencia<small>Pastelería · Villa Alemana</small></a>
   <a class="cartbtn" id="cartbtn" href="cafeterias.html" role="button">Pedido <span class="n" id="cartn" hidden="">0</span></a>
@@ -24,32 +24,36 @@
 
 <header class="pagehead"><div class="wrap"><h1>Para cafeterías</h1><p>En el catálogo mayorista verás nuestras tortas, kuchen, pies y pasteles con un <b>descuento importante</b> sobre el precio normal. Para obtener ese precio, tu pedido debe sumar <b>más de $100.000 neto</b>, ya con el descuento aplicado. Desde $200.000 los precios bajan aún más.</p><p>Precios netos más IVA, con factura.</p></div></header>
 <div class="bar"><div class="wrap"><div class="chips" id="chips"></div><input class="search" id="buscar" type="search" placeholder="Buscar producto" aria-label="Buscar producto"></div></div>
-<main class="wrap" id="lista" style="padding-bottom:20px"></main>
-<p class="note wrap">¿Tienes dudas? <a href="https://wa.me/56956684927?text=Hola%2C%20tengo%20un%20negocio%20y%20quiero%20informaci%C3%B3n%20de%20precios%20por%20mayor." target="_blank" rel="noopener" style="color:var(--rose);font-weight:700">Escríbenos por WhatsApp</a>. Precios netos por producto entero, más IVA. El precio mayorista aplica si el pedido suma más de $100.000 neto con el descuento. Pedidos con al menos un día de anticipación, sujetos a confirmación. Despacho con costo adicional.</p>
+<p class="retracto wrap" id="retracto"><b>Productos frescos: sin derecho a retracto.</b> <a href="devoluciones.html">Si llega con un problema, sí tienes cambio o devolución</a>.</p>
+<main class="wrap" id="lista" tabindex="-1" style="padding-bottom:20px"></main>
+<p class="note wrap">¿Tienes dudas? <a href="https://wa.me/56956684927?text=Hola%2C%20tengo%20un%20negocio%20y%20quiero%20informaci%C3%B3n%20de%20precios%20por%20mayor." target="_blank" rel="noopener" style="color:var(--rose);font-weight:700">Escríbenos por WhatsApp</a>. Precios netos por producto entero, más IVA. El precio mayorista aplica si el pedido suma más de $100.000 neto con el descuento. Pedidos con al menos un día de anticipación, sujetos a confirmación. El despacho se cobra aparte y te decimos su costo antes de confirmar. Las fotos marcadas como “Foto referencial” no son de nuestros productos.</p>
 <dialog id="ficha" aria-label="Producto"><button class="x" id="cerrarficha" type="button" aria-label="Cerrar">✕</button><div id="fichain"></div></dialog>
 <div class="scrim" id="scrim" hidden=""></div>
-<aside class="drawer" id="drawer" aria-label="Tu pedido" aria-hidden="true">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Tu pedido" aria-hidden="true">
  <div class="dh"><h2>Tu pedido</h2><button type="button" id="cerrarcart" aria-label="Cerrar">✕</button></div>
  <div class="dbody"><div id="lines"></div></div>
  <div class="dfoot">
   <div class="minbox" id="minbox"></div>
   <div class="tot"><span>Neto</span><span id="tot">$0</span></div>
+  <p class="dcosto" id="dcosto" hidden="">+ despacho: te decimos el costo exacto antes de confirmar tu pedido.</p>
   <label class="fld">Nombre del negocio<input id="nom" type="text" autocomplete="organization"></label>
   <div class="two"><label class="fld">¿Para cuándo?<input id="fec" type="date"></label><label class="fld">Entrega<select id="ent"><option>Retiro en el taller</option><option>Despacho</option></select></label></div>
   <label class="fld" id="dir" hidden="">Dirección de despacho<input id="diri" type="text" autocomplete="street-address"></label>
-  <label class="fld">Comentario (sabores, variedades, saludo)<textarea id="com" rows="2"></textarea></label>
+  <label class="fld">Comentario, opcional (sabores, variedades, saludo)<textarea id="com" rows="2"></textarea></label>
+  <label class="chk"><input id="acepto" type="checkbox"><span>Leí y acepto los <a href="terminos.html" target="_blank">términos</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>, y sé que los productos frescos no tienen derecho a retracto.</span></label>
+  <p class="falta" id="falta" role="alert"></p>
   <a class="btn wa" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
-  <p class="small">Se abre WhatsApp con tu pedido ya escrito. Te confirmamos disponibilidad y el costo del despacho.</p>
+  <p class="small">Se abre WhatsApp con tu pedido ya escrito. Todavía no es una compra: queda confirmado cuando te respondemos con la disponibilidad y el total.</p>
  </div>
 </aside>
 <button class="floatcart" id="floatcart" type="button" hidden="">Ver pedido</button>
 <div class="toast" id="toast" role="status"><span id="toastm"></span><button type="button" id="vercart">Ver pedido</button></div>
 
-<footer><div class="wrap"><div class="flogo">La Emergencia</div><div class="row"><a href="https://wa.me/56956684927" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/pasteleria.laemergencia/" target="_blank" rel="noopener">Instagram</a><span>Villa Alemana · 9:00 a 19:00 h</span><span></span></div><small>© <span id="y"></span> Pastelería La Emergencia</small></div></footer>
-<script src="menu.js?v=8"></script>
+<footer><div class="wrap"><div class="flogo">La Emergencia</div><div class="row"><a href="https://wa.me/56956684927" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/pasteleria.laemergencia/" target="_blank" rel="noopener">Instagram</a><span>Villa Alemana · 9:00 a 19:00 h</span><span></span></div><div class="row legales"><a href="terminos.html">Términos y condiciones</a><a href="devoluciones.html">Cambios y devoluciones</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div><p class="empresa">Antonella Andrea Forno Chodin Elaboración de Productos de Panadería y Pastelería E.I.R.L. · RUT 78.019.982-2 · Santa Elena 0859, Villa Alemana</p><small>© <span id="y"></span> Pastelería La Emergencia</small></div></footer>
+<script src="menu.js?v=9"></script>
 <script src="productos.js?v=f415293"></script>
 <script>window.MODO_MAYOR=true</script>
-<script src="catalogo.js?v=3"></script>
+<script src="catalogo.js?v=4"></script>
 
 
 </body></html>
